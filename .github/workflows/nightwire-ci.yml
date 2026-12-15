@@ -1,0 +1,127 @@
+name: NIGHTWIRE CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.3-stable"
+  GODOT_ARCHIVE: "Godot_v4.3-stable_linux.x86_64.zip"
+  GODOT_BINARY: "Godot_v4.3-stable_linux.x86_64"
+
+jobs:
+  godot-ci:
+    name: Godot 4 Headless Validation & Tests
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Godot 4 binary
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot-ci
+          key: godot-${{ runner.os }}-${{ env.GODOT_VERSION }}
+
+      - name: Install Godot ${{ env.GODOT_VERSION }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          INSTALL_DIR="$HOME/.local/share/godot-ci"
+          mkdir -p "$INSTALL_DIR"
+          if [ ! -x "$INSTALL_DIR/godot" ]; then
+            curl -fsSL \
+              "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/${GODOT_ARCHIVE}" \
+              -o /tmp/godot.zip
+            unzip -q /tmp/godot.zip -d "$INSTALL_DIR"
+            mv "$INSTALL_DIR/$GODOT_BINARY" "$INSTALL_DIR/godot"
+            chmod +x "$INSTALL_DIR/godot"
+            rm -f /tmp/godot.zip
+          fi
+          echo "$INSTALL_DIR" >> "$GITHUB_PATH"
+
+      - name: Verify Godot version
+        shell: bash
+        run: godot --version
+
+      - name: Headless Godot project validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          godot --headless --path NIGHTWIRE --editor --quit --verbose 2>&1 | tee ci-logs/godot-import.log
+          if grep -Eq "SCRIPT ERROR:|Parse Error:" ci-logs/godot-import.log; then
+            echo "::error::Godot script/parse errors detected during headless project validation."
+            exit 1
+          fi
+
+      - name: Run NIGHTWIRE test suite (test_runner.tscn)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          timeout 120 godot --headless --path NIGHTWIRE --scene res://tests/test_runner.tscn 2>&1 | tee ci-logs/godot-tests.log
+          if grep -q "\[NIGHTWIRE TEST FAIL\]" ci-logs/godot-tests.log; then
+            echo "::error::One or more NIGHTWIRE unit tests failed."
+            exit 1
+          fi
+          if ! grep -q "\[NIGHTWIRE TESTS\] ALL PASSED" ci-logs/godot-tests.log; then
+            echo "::error::Test runner did not report '[NIGHTWIRE TESTS] ALL PASSED'."
+            exit 1
+          fi
+
+      - name: Collect runtime diagnostic logs
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p ci-logs
+          APP_LOG="$HOME/.local/share/godot/app_userdata/NIGHTWIRE/logs/nightwire.log"
+          if [ -f "$APP_LOG" ]; then
+            cp "$APP_LOG" ci-logs/nightwire-runtime.log
+          fi
+
+      - name: Upload Godot test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-test-logs
+          path: ci-logs/
+          retention-days: 14
+
+  web-ci:
+    name: React/Vite TypeScript & Build
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run TypeScript validation
+        run: npm run lint
+
+      - name: Build React/Vite project
+        run: npm run build
+
+      - name: Upload web build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist/
+          retention-days: 7

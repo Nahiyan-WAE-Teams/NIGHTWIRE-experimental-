@@ -49,11 +49,16 @@ static func run() -> Array[String]:
 		failures.append("Broken choice destination was not rejected")
 
 	# 7. Automatic-node infinite cycle detected
-	var cyc_e: Dictionary = m2["data"].duplicate(true)
+	var cyc_e: Dictionary = e2["data"].duplicate(true)
 	cyc_e["nodes"]["h_auto_a"] = {"type": "message_sequence", "events": [], "next_node": "h_auto_b"}
 	cyc_e["nodes"]["h_auto_b"] = {"type": "message_sequence", "events": [], "next_node": "h_auto_a"}
 	var v_cyc := EpisodeVerifier.verify_package(m2["data"], cyc_e)
-	if v_cyc.get("valid", true):
-		failures.append("Automatic-node cycle was not detected")
+	var found_cycle_err := false
+	for err in v_cyc.get("errors", []):
+		if str(err.get("code", "")) == "AUTO_NODE_CYCLE":
+			found_cycle_err = true
+			break
+	if v_cyc.get("valid", true) or not found_cycle_err:
+		failures.append("Automatic-node cycle was not detected with AUTO_NODE_CYCLE")
 
 	return failures
