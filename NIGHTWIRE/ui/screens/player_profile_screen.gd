@@ -261,7 +261,11 @@ func _ready() -> void:
 
 	_ach_toggle_bg = PanelContainer.new()
 	_ach_toggle_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ach_toggle_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_ach_toggle_bg.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_ach_toggle_bg.offset_left = -26
+	_ach_toggle_bg.offset_top = -15
+	_ach_toggle_bg.offset_right = 26
+	_ach_toggle_bg.offset_bottom = 15
 	toggle_btn.add_child(_ach_toggle_bg)
 
 	_ach_toggle_knob = Control.new()
