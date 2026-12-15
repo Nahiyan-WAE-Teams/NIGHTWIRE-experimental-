@@ -18,12 +18,16 @@ Per Specification Section 3.3, Godot's built-in video playback is not relied upo
 
 ---
 
-## Exporting Externally in Godot 4
+## Exporting Externally or via CI in Godot 4
 
-Because Godot 4 and Android SDK/NDK are not installed in the authoring container, perform APK export locally:
+- `NIGHTWIRE/export_presets.cfg` defines the `"Android"` export preset (`com.nightwire.app`, `arm64-v8a` + `armeabi-v7a`, debug APK output, `gradle_build/use_gradle_build=false` until the Phase 7 native Media3 Gradle plugin is integrated).
+- `.github/workflows/nightwire-ci.yml` includes `android-apk-ci`, which installs Java 17, Android SDK (`platforms;android-34`, `build-tools;34.0.0`), Godot `4.3-stable`, and `4.3.stable` export templates, validates `export_presets.cfg` and `project.godot`, exports `build/nightwire-debug.apk`, verifies it with `unzip -tq` and `apksigner verify`, and uploads `nightwire-android-debug-apk`.
+
+Because Godot 4, Java, and Android SDK/NDK are not installed in the authoring container, local or GitHub Actions execution is required to confirm real APK output:
 
 1. Open `NIGHTWIRE/project.godot` in **Godot 4.3+**.
-2. Install Android Export Templates (`Editor -> Manage Export Templates`).
-3. Configure Android SDK path, keystore, and `export_presets.cfg` (`Project -> Export -> Add -> Android`).
-4. Build and install the `NightwireMediaPlugin` AAR into `NIGHTWIRE/android/plugins/` (Phase 7).
-5. Export APK/AAB and verify on physical Android hardware (portrait safe areas, keyboard, background/pause audio focus, ExoPlayer MP4 playback, offline launch).
+2. Install Android Export Templates (`Editor -> Manage Export Templates` -> `4.3.stable`).
+3. Configure Android SDK path and debug keystore in Editor Settings (`Export -> Android`).
+4. Build and install the `NightwireMediaPlugin` AAR into `NIGHTWIRE/android/plugins/` (Phase 7) and enable `gradle_build/use_gradle_build=true`.
+5. Export APK/AAB (or trigger the GitHub Actions workflow) and verify on physical Android hardware (portrait safe areas, keyboard, background/pause audio focus, ExoPlayer MP4 playback, offline launch).
+

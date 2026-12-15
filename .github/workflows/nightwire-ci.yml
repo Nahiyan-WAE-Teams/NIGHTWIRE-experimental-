@@ -13,7 +13,9 @@ concurrency:
 
 env:
   GODOT_VERSION: "4.3-stable"
+  GODOT_TEMPLATES_VERSION: "4.3.stable"
   GODOT_ARCHIVE: "Godot_v4.3-stable_linux.x86_64.zip"
+  GODOT_TEMPLATES_ARCHIVE: "Godot_v4.3-stable_export_templates.tpz"
   GODOT_BINARY: "Godot_v4.3-stable_linux.x86_64"
 
 jobs:
@@ -125,3 +127,247 @@ jobs:
           name: web-dist
           path: dist/
           retention-days: 7
+
+  android-apk-ci:
+    name: Export Android Debug APK
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-34 build-tools;34.0.0"
+
+      - name: Cache Godot 4 binary
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot-ci
+          key: godot-${{ runner.os }}-${{ env.GODOT_VERSION }}
+
+      - name: Install Godot ${{ env.GODOT_VERSION }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          INSTALL_DIR="$HOME/.local/share/godot-ci"
+          mkdir -p "$INSTALL_DIR"
+          if [ ! -x "$INSTALL_DIR/godot" ]; then
+            curl -fsSL \
+              "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/${GODOT_ARCHIVE}" \
+              -o /tmp/godot.zip
+            unzip -q /tmp/godot.zip -d "$INSTALL_DIR"
+            mv "$INSTALL_DIR/$GODOT_BINARY" "$INSTALL_DIR/godot"
+            chmod +x "$INSTALL_DIR/godot"
+            rm -f /tmp/godot.zip
+          fi
+          echo "$INSTALL_DIR" >> "$GITHUB_PATH"
+
+      - name: Cache Godot ${{ env.GODOT_VERSION }} export templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates/${{ env.GODOT_TEMPLATES_VERSION }}
+          key: godot-templates-${{ runner.os }}-${{ env.GODOT_VERSION }}
+
+      - name: Install Godot ${{ env.GODOT_VERSION }} export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          TEMPLATES_DIR="$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATES_VERSION}"
+          mkdir -p "$TEMPLATES_DIR"
+          if [ ! -f "$TEMPLATES_DIR/android_debug.apk" ] || [ ! -f "$TEMPLATES_DIR/version.txt" ]; then
+            rm -rf /tmp/godot-templates /tmp/godot-templates.tpz
+            curl -fsSL \
+              "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/${GODOT_TEMPLATES_ARCHIVE}" \
+              -o /tmp/godot-templates.tpz
+            unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
+            if [ -d /tmp/godot-templates/templates ]; then
+              cp -a /tmp/godot-templates/templates/. "$TEMPLATES_DIR/"
+            else
+              cp -a /tmp/godot-templates/. "$TEMPLATES_DIR/"
+            fi
+            rm -rf /tmp/godot-templates /tmp/godot-templates.tpz
+          fi
+          if [ ! -f "$TEMPLATES_DIR/android_debug.apk" ]; then
+            echo "::error::Missing android_debug.apk in export templates directory ($TEMPLATES_DIR)."
+            exit 1
+          fi
+          if ! grep -q "^${GODOT_TEMPLATES_VERSION}" "$TEMPLATES_DIR/version.txt"; then
+            echo "::error::Export template version mismatch in $TEMPLATES_DIR/version.txt (expected ${GODOT_TEMPLATES_VERSION})."
+            cat "$TEMPLATES_DIR/version.txt"
+            exit 1
+          fi
+
+      - name: Validate Android export preset and project settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f "NIGHTWIRE/project.godot" ]; then
+            echo "::error::NIGHTWIRE/project.godot is missing."
+            exit 1
+          fi
+          if [ ! -f "NIGHTWIRE/export_presets.cfg" ]; then
+            echo "::error::NIGHTWIRE/export_presets.cfg is missing."
+            exit 1
+          fi
+          grep -q '^config/name="NIGHTWIRE"$' NIGHTWIRE/project.godot || {
+            echo "::error::NIGHTWIRE/project.godot missing config/name=\"NIGHTWIRE\"."
+            exit 1
+          }
+          grep -q '^run/main_scene="res://ui/main.tscn"$' NIGHTWIRE/project.godot || {
+            echo "::error::NIGHTWIRE/project.godot missing run/main_scene=\"res://ui/main.tscn\"."
+            exit 1
+          }
+          grep -q 'window/handheld/orientation=1' NIGHTWIRE/project.godot || {
+            echo "::error::NIGHTWIRE/project.godot must enforce portrait orientation (window/handheld/orientation=1)."
+            exit 1
+          }
+          grep -q '^name="Android"$' NIGHTWIRE/export_presets.cfg || {
+            echo "::error::NIGHTWIRE/export_presets.cfg missing preset name=\"Android\"."
+            exit 1
+          }
+          grep -q '^platform="Android"$' NIGHTWIRE/export_presets.cfg || {
+            echo "::error::NIGHTWIRE/export_presets.cfg missing platform=\"Android\"."
+            exit 1
+          }
+          grep -q '^runnable=true$' NIGHTWIRE/export_presets.cfg || {
+            echo "::error::NIGHTWIRE/export_presets.cfg Android preset must set runnable=true."
+            exit 1
+          }
+          grep -q '^package/unique_name="com\.nightwire\.app"$' NIGHTWIRE/export_presets.cfg || {
+            echo "::error::NIGHTWIRE/export_presets.cfg missing valid package/unique_name."
+            exit 1
+          }
+          grep -q '^gradle_build/export_format=0$' NIGHTWIRE/export_presets.cfg || {
+            echo "::error::NIGHTWIRE/export_presets.cfg must set gradle_build/export_format=0 for APK export."
+            exit 1
+          }
+          grep -q '^architectures/arm64-v8a=true$' NIGHTWIRE/export_presets.cfg || {
+            echo "::error::NIGHTWIRE/export_presets.cfg must enable architectures/arm64-v8a=true."
+            exit 1
+          }
+          if [ -z "${ANDROID_HOME:-}" ] || [ ! -d "$ANDROID_HOME/build-tools/34.0.0" ]; then
+            echo "::error::Android SDK build-tools;34.0.0 not found under ANDROID_HOME=${ANDROID_HOME:-unset}."
+            exit 1
+          fi
+          if [ ! -x "$ANDROID_HOME/platform-tools/adb" ]; then
+            echo "::error::Android SDK platform-tools/adb not found under $ANDROID_HOME."
+            exit 1
+          fi
+          if [ ! -d "$ANDROID_HOME/platforms/android-34" ]; then
+            echo "::error::Android SDK platforms/android-34 not found under $ANDROID_HOME."
+            exit 1
+          fi
+          if [ ! -x "$ANDROID_HOME/build-tools/34.0.0/apksigner" ]; then
+            echo "::error::apksigner not found at $ANDROID_HOME/build-tools/34.0.0/apksigner."
+            exit 1
+          fi
+          if [ -z "${JAVA_HOME:-}" ] || [ ! -x "$JAVA_HOME/bin/keytool" ]; then
+            echo "::error::Java JDK 17 keytool not found under JAVA_HOME=${JAVA_HOME:-unset}."
+            exit 1
+          fi
+          godot --version
+          java -version
+
+      - name: Headless Godot resource import
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          godot --headless --path NIGHTWIRE --editor --quit --verbose 2>&1 | tee ci-logs/android-import.log
+          if grep -Eq "SCRIPT ERROR:|Parse Error:" ci-logs/android-import.log; then
+            echo "::error::Godot script/parse errors detected before Android export."
+            exit 1
+          fi
+
+      - name: Configure debug keystore and Godot Android editor settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.android" "$HOME/.config/godot"
+          DEBUG_KEYSTORE="$HOME/.android/debug.keystore"
+          if [ ! -f "$DEBUG_KEYSTORE" ]; then
+            keytool -keyalg RSA -keysize 2048 -genkeypair \
+              -alias androiddebugkey \
+              -keypass android \
+              -keystore "$DEBUG_KEYSTORE" \
+              -storepass android \
+              -dname "CN=Android Debug,O=Android,C=US" \
+              -validity 10000
+          fi
+          cat <<EOF > "$HOME/.config/godot/editor_settings-4.3.tres"
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME}"
+          export/android/java_sdk_path = "${JAVA_HOME}"
+          export/android/debug_keystore = "${DEBUG_KEYSTORE}"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
+      - name: Export Android Debug APK
+        shell: bash
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: "androiddebugkey"
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: "android"
+        run: |
+          set -euo pipefail
+          mkdir -p build ci-logs
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          APK_PATH="$GITHUB_WORKSPACE/build/nightwire-debug.apk"
+          rm -f "$APK_PATH"
+          godot --headless --verbose --path NIGHTWIRE --export-debug "Android" "$APK_PATH" 2>&1 | tee ci-logs/android-export.log
+          if grep -Eq "SCRIPT ERROR:|Parse Error:|Cannot export|Invalid export preset|All 'apksigner' tools|A valid Android SDK path is required|Export templates.*missing|Could not find.*template|ERROR: Failed to export|ERROR: Project export" ci-logs/android-export.log; then
+            echo "::error::Godot reported Android export errors. Inspect android-export.log artifact."
+            exit 1
+          fi
+          if [ ! -s "$APK_PATH" ]; then
+            echo "::error::Android debug APK was not produced at $APK_PATH."
+            exit 1
+          fi
+
+      - name: Verify generated Android Debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_PATH="$GITHUB_WORKSPACE/build/nightwire-debug.apk"
+          unzip -tq "$APK_PATH"
+          unzip -l "$APK_PATH" | grep -q "AndroidManifest.xml" || {
+            echo "::error::Exported APK does not contain AndroidManifest.xml."
+            exit 1
+          }
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$APK_PATH" 2>&1 | tee ci-logs/apksigner-verify.log
+          APK_SIZE=$(wc -c < "$APK_PATH")
+          APK_SHA256=$(sha256sum "$APK_PATH" | awk '{print $1}')
+          {
+            echo "### Android Debug APK Build"
+            echo "- **File:** \`nightwire-debug.apk\`"
+            echo "- **Size:** ${APK_SIZE} bytes"
+            echo "- **SHA-256:** \`${APK_SHA256}\`"
+            echo "- **Artifact:** \`nightwire-android-debug-apk\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Android Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightwire-android-debug-apk
+          path: build/nightwire-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Android export logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-export-logs
+          path: ci-logs/
+          retention-days: 14
+
