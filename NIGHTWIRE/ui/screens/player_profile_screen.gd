@@ -82,7 +82,7 @@ func _ready() -> void:
 	info_col.add_child(_name_label)
 
 	var cust_btn := Button.new()
-	cust_btn.custom_minimum_size = Vector2(114, 28)
+	cust_btn.custom_minimum_size = Vector2(114, 48)
 	var cst := StyleBoxFlat.new()
 	cst.bg_color = Color("#ECEEF3")
 	cst.set_corner_radius_all(14)
@@ -254,7 +254,7 @@ func _ready() -> void:
 
 	var toggle_btn := Button.new()
 	toggle_btn.flat = true
-	toggle_btn.custom_minimum_size = Vector2(52, 30)
+	toggle_btn.custom_minimum_size = Vector2(56, 48)
 	toggle_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	toggle_btn.pressed.connect(_on_toggle_ach_notifs)
 	notif_row.add_child(toggle_btn)
@@ -343,7 +343,7 @@ func refresh_profile() -> void:
 
 		var row_btn := Button.new()
 		row_btn.flat = true
-		row_btn.custom_minimum_size = Vector2(0, 32)
+		row_btn.custom_minimum_size = Vector2(0, 48)
 		row_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		row_btn.pressed.connect(func() -> void: customize_requested.emit())
 		_bio_box.add_child(row_btn)
