@@ -88,12 +88,15 @@ func _ready() -> void:
 	orbit_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	orbit_btn.add_child(orbit_icon)
 
-	# Slanted White Sheet
-	var sheet := SlantedPanel.new()
-	sheet.fill_color = NightwirePalette.SURFACE_WHITE
-	sheet.slant_height = 18.0
-	sheet.slant_up_right = true
+	# Straight White Chat List Sheet
+	var sheet := Panel.new()
 	sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var sheet_style := StyleBoxFlat.new()
+	sheet_style.bg_color = NightwirePalette.SURFACE_WHITE
+	sheet_style.shadow_color = Color(0.0, 0.0, 0.0, 0.10)
+	sheet_style.shadow_size = 6
+	sheet_style.shadow_offset = Vector2(0, -3)
+	sheet.add_theme_stylebox_override("panel", sheet_style)
 	root_col.add_child(sheet)
 
 	var scroll := ScrollContainer.new()
