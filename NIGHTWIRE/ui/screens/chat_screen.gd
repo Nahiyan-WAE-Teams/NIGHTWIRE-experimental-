@@ -421,7 +421,9 @@ func _build_incoming_bubble(msg: Dictionary, sender_name: String, av_path: Strin
 	var lbl := Label.new()
 	lbl.text = str(msg.get("text", ""))
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lbl.custom_minimum_size = Vector2(0, 0)
+	# Keep short incoming messages wide enough to form a readable chat bubble.
+	# Longer messages retain the existing wider layout for natural word wrapping.
+	lbl.custom_minimum_size = Vector2(180, 0)
 	if lbl.text.length() > 30:
 		lbl.custom_minimum_size = Vector2(280, 0)
 	lbl.add_theme_color_override("font_color", NightwirePalette.TEXT_WHITE)
