@@ -41,7 +41,7 @@ func _ready() -> void:
 	header_pad.add_child(header_row)
 
 	var settings_btn := Button.new()
-	settings_btn.custom_minimum_size = Vector2(44, 44)
+	settings_btn.custom_minimum_size = Vector2(48, 48)
 	settings_btn.flat = true
 	settings_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	settings_btn.pressed.connect(func() -> void: settings_requested.emit())
@@ -75,7 +75,7 @@ func _ready() -> void:
 	title_col.add_child(sub_lbl)
 
 	var orbit_btn := Button.new()
-	orbit_btn.custom_minimum_size = Vector2(44, 44)
+	orbit_btn.custom_minimum_size = Vector2(48, 48)
 	orbit_btn.flat = true
 	orbit_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	orbit_btn.pressed.connect(func() -> void: coming_soon_requested.emit())
