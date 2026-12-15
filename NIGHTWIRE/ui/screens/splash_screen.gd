@@ -10,6 +10,9 @@ const LOADING_BANNER_PATH := "res://assets/textures/loading_banner.jpg"
 const LOADING_MUSIC_PATH := "res://assets/audio/loading_music.mp3"
 
 @export var auto_advance: bool = true
+@export var minimum_display_duration_sec: float = 5.5
+
+var _startup_ready: bool = false
 @export var loading_music_volume_db: float = -2.0
 
 var _banner_rect: TextureRect
@@ -229,6 +232,10 @@ func stop_loading_music() -> void:
 	_stop_loading_music()
 
 
+func mark_startup_ready() -> void:
+	_startup_ready = true
+
+
 func _on_visibility_changed() -> void:
 	_sync_music_with_visibility()
 
@@ -299,7 +306,9 @@ func _play_sequence() -> void:
 	tw_pill.tween_interval(1.9)
 	tw_pill.tween_property(_greeting_pill, "modulate:a", 0.0, 0.35)
 
-	await get_tree().create_timer(3.7).timeout
+	await get_tree().create_timer(maxf(0.0, minimum_display_duration_sec)).timeout
+	while is_instance_valid(self) and not _startup_ready:
+		await get_tree().process_frame
 	if is_instance_valid(self) and not _finished_emitted:
 		_finished_emitted = true
 		splash_finished.emit()
