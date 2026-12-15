@@ -364,9 +364,11 @@ func _build_new_messages_divider() -> Control:
 
 func _build_incoming_bubble(msg: Dictionary, sender_name: String, av_path: String, seed_id: String, show_avatar_and_time: bool, show_sender_name: bool) -> Control:
 	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 3)
 
 	var row := HBoxContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation", 8)
 	col.add_child(row)
 
@@ -421,11 +423,12 @@ func _build_incoming_bubble(msg: Dictionary, sender_name: String, av_path: Strin
 	var lbl := Label.new()
 	lbl.text = str(msg.get("text", ""))
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	# Keep short incoming messages wide enough to form a readable chat bubble.
-	# Longer messages retain the existing wider layout for natural word wrapping.
-	lbl.custom_minimum_size = Vector2(180, 0)
-	if lbl.text.length() > 30:
-		lbl.custom_minimum_size = Vector2(280, 0)
+	# Measure the text and size the bubble to its content, capped to the
+	# available screen width so long messages wrap instead of stretching.
+	var font := lbl.get_theme_font("font")
+	var text_width := font.get_string_size(lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var max_text_width := maxf(80.0, get_viewport_rect().size.x * 0.62)
+	lbl.custom_minimum_size = Vector2(minf(text_width, max_text_width), 0)
 	lbl.add_theme_color_override("font_color", NightwirePalette.TEXT_WHITE)
 	lbl.add_theme_font_size_override("font_size", 15)
 	inner.add_child(lbl)
