@@ -56,7 +56,7 @@ func _ready() -> void:
 	var back_btn := Button.new()
 	back_btn.custom_minimum_size = Vector2(44, 44)
 	back_btn.flat = true
-	back_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	back_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back_btn.pressed.connect(func() -> void: back_requested.emit())
 	top_row.add_child(back_btn)
 
@@ -104,7 +104,7 @@ func _build_showcase_card(title_txt: String, desc_txt: String, border_col: Color
 	st.content_margin_right = 18
 	st.content_margin_top = 18
 	st.content_margin_bottom = 18
-	card.add_stylebox_override("panel", st)
+	card.add_theme_stylebox_override("panel", st)
 
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -130,10 +130,10 @@ func _build_showcase_card(title_txt: String, desc_txt: String, border_col: Color
 	var bst := StyleBoxFlat.new()
 	bst.bg_color = Color("#3EC668")
 	bst.set_corner_radius_all(10)
-	btn.add_stylebox_override("normal", bst)
-	btn.add_stylebox_override("hover", bst)
-	btn.add_stylebox_override("pressed", bst)
-	btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	btn.add_theme_stylebox_override("normal", bst)
+	btn.add_theme_stylebox_override("hover", bst)
+	btn.add_theme_stylebox_override("pressed", bst)
+	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	btn.add_theme_color_override("font_color", NightwirePalette.TEXT_WHITE)
 	btn.pressed.connect(func() -> void: coming_soon_requested.emit("Store offerings coming soon"))
 	v.add_child(btn)

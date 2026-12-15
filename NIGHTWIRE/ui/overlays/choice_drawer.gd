@@ -106,10 +106,10 @@ func open_choices(choices: Array[Dictionary]) -> void:
 		var norm_st := StyleBoxEmpty.new()
 		norm_st.content_margin_left = 8
 		norm_st.content_margin_right = 8
-		btn.add_stylebox_override("normal", norm_st)
-		btn.add_stylebox_override("hover", pressed_st)
-		btn.add_stylebox_override("pressed", pressed_st)
-		btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+		btn.add_theme_stylebox_override("normal", norm_st)
+		btn.add_theme_stylebox_override("hover", pressed_st)
+		btn.add_theme_stylebox_override("pressed", pressed_st)
+		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		btn.pressed.connect(func() -> void: _pick(ch_id))
 		_list_box.add_child(btn)
 
@@ -121,11 +121,12 @@ func open_choices(choices: Array[Dictionary]) -> void:
 
 	visible = true
 	_backdrop.modulate.a = 0.0
-	_sheet_wrap.position.y = float(est_height)
+	var rest_y := maxf(0.0, size.y - float(est_height))
+	_sheet_wrap.position.y = rest_y + float(est_height)
 	var tw := create_tween()
 	tw.set_parallel(true)
 	tw.tween_property(_backdrop, "modulate:a", 1.0, 0.18)
-	tw.tween_property(_sheet_wrap, "position:y", 0.0, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_sheet_wrap, "position:y", rest_y, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 func close_drawer() -> void:
@@ -134,7 +135,7 @@ func close_drawer() -> void:
 	var tw := create_tween()
 	tw.set_parallel(true)
 	tw.tween_property(_backdrop, "modulate:a", 0.0, 0.14)
-	tw.tween_property(_sheet_wrap, "position:y", 220.0, 0.16)
+	tw.tween_property(_sheet_wrap, "position:y", size.y + 20.0, 0.16)
 	await tw.finished
 	if is_instance_valid(self):
 		visible = false

@@ -44,7 +44,7 @@ func _ready() -> void:
 	style.content_margin_right = 16
 	style.content_margin_top = 12
 	style.content_margin_bottom = 12
-	_card.add_stylebox_override("panel", style)
+	_card.add_theme_stylebox_override("panel", style)
 	_card.gui_input.connect(_on_card_gui_input)
 	margin.add_child(_card)
 

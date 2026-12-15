@@ -81,7 +81,7 @@ func _ready() -> void:
 	nav_style.border_width_top = 1
 	nav_style.content_margin_top = 6
 	nav_style.content_margin_bottom = 6
-	_bottom_nav_panel.add_stylebox_override("panel", nav_style)
+	_bottom_nav_panel.add_theme_stylebox_override("panel", nav_style)
 	main_col.add_child(_bottom_nav_panel)
 
 	var nav_safe := SafeAreaContainer.new()
@@ -103,7 +103,7 @@ func _ready() -> void:
 		var btn := Button.new()
 		btn.flat = true
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		btn.pressed.connect(func() -> void: select_tab(idx))
 		nav_row.add_child(btn)
 
@@ -142,7 +142,7 @@ func _ready() -> void:
 			var dst := StyleBoxFlat.new()
 			dst.bg_color = NightwirePalette.ACCENT_UNREAD_PINK
 			dst.set_corner_radius_all(4)
-			_chat_unread_dot.add_stylebox_override("panel", dst)
+			_chat_unread_dot.add_theme_stylebox_override("panel", dst)
 			ico_holder.add_child(_chat_unread_dot)
 
 		var lbl := Label.new()
@@ -464,7 +464,7 @@ func _build_ending_modal() -> void:
 	st.content_margin_right = 22
 	st.content_margin_top = 24
 	st.content_margin_bottom = 22
-	card.add_stylebox_override("panel", st)
+	card.add_theme_stylebox_override("panel", st)
 	center.add_child(card)
 
 	var col := VBoxContainer.new()

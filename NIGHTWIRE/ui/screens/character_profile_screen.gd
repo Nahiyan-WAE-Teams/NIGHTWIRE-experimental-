@@ -128,7 +128,7 @@ func _ready() -> void:
 	bst.content_margin_right = 8
 	bst.content_margin_top = 2
 	bst.content_margin_bottom = 2
-	badge.add_stylebox_override("panel", bst)
+	badge.add_theme_stylebox_override("panel", bst)
 	media_hdr.add_child(badge)
 
 	var badge_lbl := Label.new()
@@ -170,7 +170,7 @@ func _ready() -> void:
 	var back_btn := Button.new()
 	back_btn.custom_minimum_size = Vector2(44, 44)
 	back_btn.flat = true
-	back_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	back_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back_btn.pressed.connect(func() -> void: back_requested.emit())
 	top_safe.add_child(back_btn)
 
@@ -288,7 +288,7 @@ func _build_gallery_tile(gallery_id: String, img_path: String, is_bookmarked: bo
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color("#2B3245")
 	st.set_corner_radius_all(4)
-	tile.add_stylebox_override("panel", st)
+	tile.add_theme_stylebox_override("panel", st)
 
 	var tex_rect := TextureRect.new()
 	tex_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -303,7 +303,7 @@ func _build_gallery_tile(gallery_id: String, img_path: String, is_bookmarked: bo
 	var tap_btn := Button.new()
 	tap_btn.set_anchors_preset(Control.PRESET_FULL_RECT)
 	tap_btn.flat = true
-	tap_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	tap_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	tap_btn.pressed.connect(func() -> void:
 		_lightbox_tex.texture = tex_rect.texture
 		_lightbox_caption.text = gallery_id if tex_rect.texture == null else ""
@@ -319,7 +319,7 @@ func _build_gallery_tile(gallery_id: String, img_path: String, is_bookmarked: bo
 	star_btn.offset_right = -4
 	star_btn.offset_bottom = 36
 	star_btn.flat = true
-	star_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	star_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	tile.add_child(star_btn)
 
 	var star_icon := NightwireIcon.new()

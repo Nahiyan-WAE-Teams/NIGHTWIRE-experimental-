@@ -59,10 +59,10 @@ func _ready() -> void:
 	var cst := StyleBoxFlat.new()
 	cst.bg_color = Color("#262B3A")
 	cst.set_corner_radius_all(22)
-	close_btn.add_stylebox_override("normal", cst)
-	close_btn.add_stylebox_override("hover", cst)
-	close_btn.add_stylebox_override("pressed", cst)
-	close_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	close_btn.add_theme_stylebox_override("normal", cst)
+	close_btn.add_theme_stylebox_override("hover", cst)
+	close_btn.add_theme_stylebox_override("pressed", cst)
+	close_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	close_btn.pressed.connect(close_drawer)
 	_drawer_wrap.add_child(close_btn)
 
@@ -124,13 +124,13 @@ func _ready() -> void:
 	save_style.content_margin_right = 16
 	save_style.content_margin_top = 13
 	save_style.content_margin_bottom = 13
-	save_panel.add_stylebox_override("panel", save_style)
+	save_panel.add_theme_stylebox_override("panel", save_style)
 	col.add_child(save_panel)
 
 	var save_btn := Button.new()
 	save_btn.flat = true
 	save_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	save_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	save_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	save_btn.pressed.connect(_on_save_load_pressed)
 	save_panel.add_child(save_btn)
 
@@ -156,7 +156,7 @@ func _ready() -> void:
 	rec_st.content_margin_right = 8
 	rec_st.content_margin_top = 2
 	rec_st.content_margin_bottom = 2
-	rec_pill.add_stylebox_override("panel", rec_st)
+	rec_pill.add_theme_stylebox_override("panel", rec_st)
 	save_row.add_child(rec_pill)
 
 	var rec_lbl := Label.new()
@@ -197,7 +197,7 @@ func _ready() -> void:
 	for idx in kinds.size():
 		var qb := Button.new()
 		qb.custom_minimum_size = Vector2(44, 44)
-		qb.add_stylebox_override("focus", StyleBoxEmpty.new())
+		qb.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		var key_name: String = _quick_keys[idx]
 		qb.pressed.connect(func() -> void: _toggle_preference(key_name))
 		quick_row.add_child(qb)
@@ -232,10 +232,10 @@ func _ready() -> void:
 	help_st.bg_color = NightwirePalette.ACCENT_PURPLE
 	help_st.content_margin_left = 18
 	help_st.content_margin_right = 18
-	help_btn.add_stylebox_override("normal", help_st)
-	help_btn.add_stylebox_override("hover", help_st)
-	help_btn.add_stylebox_override("pressed", help_st)
-	help_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	help_btn.add_theme_stylebox_override("normal", help_st)
+	help_btn.add_theme_stylebox_override("hover", help_st)
+	help_btn.add_theme_stylebox_override("pressed", help_st)
+	help_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	help_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	help_btn.text = "Open help center"
 	help_btn.add_theme_color_override("font_color", NightwirePalette.TEXT_WHITE)
@@ -303,9 +303,9 @@ func _refresh() -> void:
 		var st := StyleBoxFlat.new()
 		st.bg_color = NightwirePalette.ACCENT_CYAN_TOGGLE if enabled else Color("#2B3042")
 		st.set_corner_radius_all(22)
-		_quick_buttons[i].add_stylebox_override("normal", st)
-		_quick_buttons[i].add_stylebox_override("hover", st)
-		_quick_buttons[i].add_stylebox_override("pressed", st)
+		_quick_buttons[i].add_theme_stylebox_override("normal", st)
+		_quick_buttons[i].add_theme_stylebox_override("hover", st)
+		_quick_buttons[i].add_theme_stylebox_override("pressed", st)
 
 	var sub_on := bool(prefs.get("subtitles_enabled", false))
 	_subtitles_value.text = "On" if sub_on else "Off"
@@ -352,7 +352,7 @@ func _make_action_row(title: String, cb: Callable) -> Button:
 	b.text = "  " + title
 	b.add_theme_color_override("font_color", NightwirePalette.TEXT_WHITE)
 	b.add_theme_font_size_override("font_size", 15)
-	b.add_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(cb)
 	return b
 
@@ -365,7 +365,7 @@ func _make_muted_row(title: String, cb: Callable) -> Button:
 	b.text = "  " + title
 	b.add_theme_color_override("font_color", NightwirePalette.TEXT_MUTED_LIGHT)
 	b.add_theme_font_size_override("font_size", 14)
-	b.add_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(cb)
 	return b
 
@@ -374,7 +374,7 @@ func _make_kv_row(k_text: String, v_text: String, show_chevron: bool, cb: Callab
 	var b := Button.new()
 	b.flat = true
 	b.custom_minimum_size = Vector2(0, 50)
-	b.add_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(cb)
 
 	var pad := MarginContainer.new()
@@ -437,7 +437,7 @@ func _build_confirm_modal() -> void:
 	st.content_margin_right = 20
 	st.content_margin_top = 20
 	st.content_margin_bottom = 20
-	card.add_stylebox_override("panel", st)
+	card.add_theme_stylebox_override("panel", st)
 	center.add_child(card)
 
 	var v := VBoxContainer.new()

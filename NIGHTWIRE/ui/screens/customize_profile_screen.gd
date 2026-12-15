@@ -88,7 +88,7 @@ func _ready() -> void:
 	var back_btn := Button.new()
 	back_btn.custom_minimum_size = Vector2(44, 44)
 	back_btn.flat = true
-	back_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	back_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back_btn.pressed.connect(_close)
 	top_row.add_child(back_btn)
 
@@ -109,10 +109,10 @@ func _ready() -> void:
 	var dst := StyleBoxFlat.new()
 	dst.bg_color = NightwirePalette.SURFACE_WHITE
 	dst.set_corner_radius_all(17)
-	done_btn.add_stylebox_override("normal", dst)
-	done_btn.add_stylebox_override("hover", dst)
-	done_btn.add_stylebox_override("pressed", dst)
-	done_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	done_btn.add_theme_stylebox_override("normal", dst)
+	done_btn.add_theme_stylebox_override("hover", dst)
+	done_btn.add_theme_stylebox_override("pressed", dst)
+	done_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	done_btn.add_theme_color_override("font_color", NightwirePalette.TEXT_DARK_PRIMARY)
 	done_btn.add_theme_font_size_override("font_size", 14)
 	done_btn.pressed.connect(_close)
@@ -162,7 +162,7 @@ func _ready() -> void:
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tb.custom_minimum_size = Vector2(0, 36)
 		tb.add_theme_font_size_override("font_size", 13)
-		tb.add_stylebox_override("focus", StyleBoxEmpty.new())
+		tb.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		var idx: int = i
 		tb.pressed.connect(func() -> void: _select_tab(idx))
 		tab_row.add_child(tb)
@@ -227,9 +227,9 @@ func _render_tabs() -> void:
 		st.border_color = NightwirePalette.DIVIDER_LIGHT if active else Color.TRANSPARENT
 		st.set_border_width_all(1)
 		st.set_corner_radius_all(12)
-		_tab_buttons[i].add_stylebox_override("normal", st)
-		_tab_buttons[i].add_stylebox_override("hover", st)
-		_tab_buttons[i].add_stylebox_override("pressed", st)
+		_tab_buttons[i].add_theme_stylebox_override("normal", st)
+		_tab_buttons[i].add_theme_stylebox_override("hover", st)
+		_tab_buttons[i].add_theme_stylebox_override("pressed", st)
 		_tab_buttons[i].add_theme_color_override("font_color", NightwirePalette.TEXT_DARK_PRIMARY if active else NightwirePalette.TEXT_DARK_SECONDARY)
 
 
@@ -249,7 +249,7 @@ func _render_tab_content() -> void:
 				var btn := Button.new()
 				btn.flat = true
 				btn.custom_minimum_size = Vector2(0, 48)
-				btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+				btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 				btn.pressed.connect(func() -> void: _open_edit_field(key_name, lbl_txt, cur_val))
 				_content_box.add_child(btn)
 
@@ -372,11 +372,11 @@ func _make_choice_tile(selected: bool, caption: String, cb: Callable) -> PanelCo
 	st.content_margin_right = 10
 	st.content_margin_top = 12
 	st.content_margin_bottom = 12
-	panel.add_stylebox_override("panel", st)
+	panel.add_theme_stylebox_override("panel", st)
 
 	var btn := Button.new()
 	btn.flat = true
-	btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	btn.pressed.connect(cb)
 	panel.add_child(btn)
 
@@ -422,7 +422,7 @@ func _build_edit_modal() -> void:
 	st.content_margin_right = 20
 	st.content_margin_top = 18
 	st.content_margin_bottom = 18
-	card.add_stylebox_override("panel", st)
+	card.add_theme_stylebox_override("panel", st)
 	center.add_child(card)
 
 	var col := VBoxContainer.new()

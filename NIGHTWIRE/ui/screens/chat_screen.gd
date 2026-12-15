@@ -86,7 +86,7 @@ func _ready() -> void:
 	var back_btn := Button.new()
 	back_btn.custom_minimum_size = Vector2(44, 44)
 	back_btn.flat = true
-	back_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	back_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back_btn.pressed.connect(func() -> void: back_requested.emit())
 	h_row.add_child(back_btn)
 
@@ -119,7 +119,7 @@ func _ready() -> void:
 	var prof_btn := Button.new()
 	prof_btn.custom_minimum_size = Vector2(44, 44)
 	prof_btn.flat = true
-	prof_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	prof_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	prof_btn.pressed.connect(_on_profile_pressed)
 	h_row.add_child(prof_btn)
 
@@ -172,7 +172,7 @@ func _ready() -> void:
 	t_st.content_margin_right = 10
 	t_st.content_margin_top = 8
 	t_st.content_margin_bottom = 8
-	typing_bubble.add_stylebox_override("panel", t_st)
+	typing_bubble.add_theme_stylebox_override("panel", t_st)
 	_typing_row.add_child(typing_bubble)
 
 	_typing_dots = TypingDotsIndicator.new()
@@ -386,7 +386,7 @@ func _build_incoming_bubble(msg: Dictionary, sender_name: String, av_path: Strin
 	st.content_margin_right = 14
 	st.content_margin_top = 10
 	st.content_margin_bottom = 10
-	bubble.add_stylebox_override("panel", st)
+	bubble.add_theme_stylebox_override("panel", st)
 	row.add_child(bubble)
 
 	var inner := VBoxContainer.new()
@@ -456,7 +456,7 @@ func _build_outgoing_bubble(msg: Dictionary, show_time: bool) -> Control:
 	st.content_margin_right = 14
 	st.content_margin_top = 10
 	st.content_margin_bottom = 10
-	bubble.add_stylebox_override("panel", st)
+	bubble.add_theme_stylebox_override("panel", st)
 	row.add_child(bubble)
 
 	var lbl := Label.new()
@@ -552,7 +552,7 @@ func _build_puzzle_modal() -> void:
 	st.content_margin_right = 20
 	st.content_margin_top = 20
 	st.content_margin_bottom = 20
-	card.add_stylebox_override("panel", st)
+	card.add_theme_stylebox_override("panel", st)
 	center.add_child(card)
 
 	var col := VBoxContainer.new()

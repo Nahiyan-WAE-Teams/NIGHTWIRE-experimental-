@@ -88,10 +88,10 @@ func _ready() -> void:
 	cst.set_corner_radius_all(14)
 	cst.content_margin_left = 10
 	cst.content_margin_right = 12
-	cust_btn.add_stylebox_override("normal", cst)
-	cust_btn.add_stylebox_override("hover", cst)
-	cust_btn.add_stylebox_override("pressed", cst)
-	cust_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	cust_btn.add_theme_stylebox_override("normal", cst)
+	cust_btn.add_theme_stylebox_override("hover", cst)
+	cust_btn.add_theme_stylebox_override("pressed", cst)
+	cust_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	cust_btn.pressed.connect(func() -> void: customize_requested.emit())
 	info_col.add_child(cust_btn)
 
@@ -154,7 +154,7 @@ func _ready() -> void:
 	l_st.content_margin_right = 10
 	l_st.content_margin_top = 4
 	l_st.content_margin_bottom = 4
-	lvl_pill.add_stylebox_override("panel", l_st)
+	lvl_pill.add_theme_stylebox_override("panel", l_st)
 	aw_row.add_child(lvl_pill)
 
 	var lvl_inner := HBoxContainer.new()
@@ -254,7 +254,7 @@ func _ready() -> void:
 	var toggle_btn := Button.new()
 	toggle_btn.flat = true
 	toggle_btn.custom_minimum_size = Vector2(52, 30)
-	toggle_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	toggle_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	toggle_btn.pressed.connect(_on_toggle_ach_notifs)
 	notif_row.add_child(toggle_btn)
 
@@ -271,9 +271,9 @@ func _ready() -> void:
 	var k_st := StyleBoxFlat.new()
 	k_st.bg_color = NightwirePalette.SURFACE_WHITE
 	k_st.set_corner_radius_all(11)
-	knob_panel.add_stylebox_override("panel", k_st)
+	knob_panel.add_theme_stylebox_override("panel", k_st)
 	_ach_toggle_knob.add_child(knob_panel)
-	_ach_toggle_bg.add_child(_ach_toggle_knob)
+	toggle_btn.add_child(_ach_toggle_knob)
 
 	# Card 5: Share
 	var share_card := _make_card()
@@ -281,7 +281,7 @@ func _ready() -> void:
 	var share_btn := Button.new()
 	share_btn.flat = true
 	share_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	share_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	share_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	share_btn.pressed.connect(func() -> void: coming_soon_requested.emit("Share cards coming soon"))
 	share_card.add_child(share_btn)
 
@@ -341,7 +341,7 @@ func refresh_profile() -> void:
 		var row_btn := Button.new()
 		row_btn.flat = true
 		row_btn.custom_minimum_size = Vector2(0, 32)
-		row_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+		row_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		row_btn.pressed.connect(func() -> void: customize_requested.emit())
 		_bio_box.add_child(row_btn)
 
@@ -420,7 +420,7 @@ func refresh_profile() -> void:
 	var tst := StyleBoxFlat.new()
 	tst.bg_color = NightwirePalette.ACCENT_CYAN_TOGGLE if on else Color("#C8CDD8")
 	tst.set_corner_radius_all(15)
-	_ach_toggle_bg.add_stylebox_override("panel", tst)
+	_ach_toggle_bg.add_theme_stylebox_override("panel", tst)
 	_ach_toggle_knob.position = Vector2(26.0 if on else 4.0, 4.0)
 
 
@@ -443,7 +443,7 @@ func _make_card() -> PanelContainer:
 	st.content_margin_right = 16
 	st.content_margin_top = 14
 	st.content_margin_bottom = 14
-	card.add_stylebox_override("panel", st)
+	card.add_theme_stylebox_override("panel", st)
 	return card
 
 

@@ -43,7 +43,7 @@ func _ready() -> void:
 	var settings_btn := Button.new()
 	settings_btn.custom_minimum_size = Vector2(44, 44)
 	settings_btn.flat = true
-	settings_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	settings_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	settings_btn.pressed.connect(func() -> void: settings_requested.emit())
 	header_row.add_child(settings_btn)
 
@@ -77,7 +77,7 @@ func _ready() -> void:
 	var orbit_btn := Button.new()
 	orbit_btn.custom_minimum_size = Vector2(44, 44)
 	orbit_btn.flat = true
-	orbit_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	orbit_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	orbit_btn.pressed.connect(func() -> void: coming_soon_requested.emit())
 	header_row.add_child(orbit_btn)
 
@@ -183,10 +183,10 @@ func refresh_chats() -> void:
 		var hover_st := StyleBoxFlat.new()
 		hover_st.bg_color = Color("#F5F6FA")
 		hover_st.set_corner_radius_all(12)
-		row_btn.add_stylebox_override("normal", StyleBoxEmpty.new())
-		row_btn.add_stylebox_override("hover", hover_st)
-		row_btn.add_stylebox_override("pressed", hover_st)
-		row_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+		row_btn.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+		row_btn.add_theme_stylebox_override("hover", hover_st)
+		row_btn.add_theme_stylebox_override("pressed", hover_st)
+		row_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		row_btn.pressed.connect(func() -> void: chat_selected.emit(cid))
 		_list_box.add_child(row_btn)
 
@@ -243,7 +243,7 @@ func refresh_chats() -> void:
 			var dst := StyleBoxFlat.new()
 			dst.bg_color = NightwirePalette.ACCENT_UNREAD_PINK
 			dst.set_corner_radius_all(5)
-			dot.add_stylebox_override("panel", dst)
+			dot.add_theme_stylebox_override("panel", dst)
 			dot_holder.add_child(dot)
 
 		if not ts.is_empty():

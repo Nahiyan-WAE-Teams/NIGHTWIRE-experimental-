@@ -51,7 +51,7 @@ func _ready() -> void:
 	pill_style.content_margin_right = 20
 	pill_style.content_margin_top = 8
 	pill_style.content_margin_bottom = 8
-	_greeting_pill.add_stylebox_override("panel", pill_style)
+	_greeting_pill.add_theme_stylebox_override("panel", pill_style)
 	top_center.add_child(_greeting_pill)
 
 	var pill_row := HBoxContainer.new()

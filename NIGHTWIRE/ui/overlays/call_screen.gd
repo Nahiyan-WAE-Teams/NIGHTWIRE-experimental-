@@ -94,10 +94,10 @@ func _build_call_btn(caption: String, color: Color, kind: NightwireIcon.IconKind
 	var st := StyleBoxFlat.new()
 	st.bg_color = color
 	st.set_corner_radius_all(34)
-	b.add_stylebox_override("normal", st)
-	b.add_stylebox_override("hover", st)
-	b.add_stylebox_override("pressed", st)
-	b.add_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("normal", st)
+	b.add_theme_stylebox_override("hover", st)
+	b.add_theme_stylebox_override("pressed", st)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(cb)
 	v.add_child(b)
 

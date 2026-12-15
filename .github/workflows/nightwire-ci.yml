@@ -130,6 +130,7 @@ jobs:
 
   android-apk-ci:
     name: Export Android Debug APK
+    needs: [godot-ci]
     runs-on: ubuntu-24.04
 
     steps:

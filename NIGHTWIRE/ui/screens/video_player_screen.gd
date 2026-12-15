@@ -50,7 +50,7 @@ func _ready() -> void:
 	stage_style.content_margin_right = 24
 	stage_style.content_margin_top = 24
 	stage_style.content_margin_bottom = 24
-	_fallback_stage.add_stylebox_override("panel", stage_style)
+	_fallback_stage.add_theme_stylebox_override("panel", stage_style)
 	aspect.add_child(_fallback_stage)
 
 	var stage_col := VBoxContainer.new()
@@ -106,10 +106,10 @@ func _ready() -> void:
 	btn_style.content_margin_right = 22
 	btn_style.content_margin_top = 8
 	btn_style.content_margin_bottom = 8
-	_continue_button.add_stylebox_override("normal", btn_style)
-	_continue_button.add_stylebox_override("hover", btn_style)
-	_continue_button.add_stylebox_override("pressed", btn_style)
-	_continue_button.add_stylebox_override("focus", StyleBoxEmpty.new())
+	_continue_button.add_theme_stylebox_override("normal", btn_style)
+	_continue_button.add_theme_stylebox_override("hover", btn_style)
+	_continue_button.add_theme_stylebox_override("pressed", btn_style)
+	_continue_button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	_continue_button.pressed.connect(_complete_intro)
 	bot_row.add_child(_continue_button)
 

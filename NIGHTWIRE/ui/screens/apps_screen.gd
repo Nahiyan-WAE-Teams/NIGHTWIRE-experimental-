@@ -43,7 +43,7 @@ func _ready() -> void:
 	var settings_btn := Button.new()
 	settings_btn.custom_minimum_size = Vector2(44, 44)
 	settings_btn.flat = true
-	settings_btn.add_stylebox_override("focus", StyleBoxEmpty.new())
+	settings_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	settings_btn.pressed.connect(func() -> void: settings_requested.emit())
 	header_row.add_child(settings_btn)
 
@@ -171,10 +171,10 @@ func _build_app_tile(title: String, app_type: String) -> Control:
 	var st := StyleBoxFlat.new()
 	st.bg_color = NightwirePalette.ACCENT_CALL_ACCEPT if app_type == "phone" else NightwirePalette.BG_DARK_HEADER
 	st.set_corner_radius_all(16)
-	tile.add_stylebox_override("normal", st)
-	tile.add_stylebox_override("hover", st)
-	tile.add_stylebox_override("pressed", st)
-	tile.add_stylebox_override("focus", StyleBoxEmpty.new())
+	tile.add_theme_stylebox_override("normal", st)
+	tile.add_theme_stylebox_override("hover", st)
+	tile.add_theme_stylebox_override("pressed", st)
+	tile.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	tile.pressed.connect(func() -> void: _on_app_tapped(app_type))
 	col.add_child(tile)
 
@@ -205,7 +205,7 @@ func _build_empty_slot() -> Control:
 	st.border_color = Color("#D6DAE4")
 	st.set_border_width_all(2)
 	st.set_corner_radius_all(16)
-	box.add_stylebox_override("panel", st)
+	box.add_theme_stylebox_override("panel", st)
 	wrap.add_child(box)
 	var spacer := Label.new()
 	spacer.text = ""
@@ -251,7 +251,7 @@ func _build_evidence_modal() -> void:
 	var back := Button.new()
 	back.custom_minimum_size = Vector2(44, 44)
 	back.flat = true
-	back.add_stylebox_override("focus", StyleBoxEmpty.new())
+	back.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back.pressed.connect(func() -> void: _evidence_modal.visible = false)
 	h_row.add_child(back)
 
@@ -324,7 +324,7 @@ func _refresh_evidence_list() -> void:
 		st.content_margin_right = 14
 		st.content_margin_top = 12
 		st.content_margin_bottom = 12
-		card.add_stylebox_override("panel", st)
+		card.add_theme_stylebox_override("panel", st)
 		_evidence_list.add_child(card)
 
 		var v := VBoxContainer.new()

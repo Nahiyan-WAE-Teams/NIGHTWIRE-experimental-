@@ -29,7 +29,7 @@ func _ready() -> void:
 	style.content_margin_right = 20
 	style.content_margin_top = 14
 	style.content_margin_bottom = 14
-	_panel.add_stylebox_override("panel", style)
+	_panel.add_theme_stylebox_override("panel", style)
 	add_child(_panel)
 
 	_label = Label.new()

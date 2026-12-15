@@ -87,10 +87,10 @@ func _ready() -> void:
 	var btn_pressed := btn_norm.duplicate()
 	btn_pressed.bg_color = Color(0.32, 0.36, 0.45, 0.95)
 
-	_start_button.add_stylebox_override("normal", btn_norm)
-	_start_button.add_stylebox_override("hover", btn_norm)
-	_start_button.add_stylebox_override("pressed", btn_pressed)
-	_start_button.add_stylebox_override("focus", StyleBoxEmpty.new())
+	_start_button.add_theme_stylebox_override("normal", btn_norm)
+	_start_button.add_theme_stylebox_override("hover", btn_norm)
+	_start_button.add_theme_stylebox_override("pressed", btn_pressed)
+	_start_button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	_start_button.pressed.connect(_on_start_pressed)
 	action_slot.add_child(_start_button)
 
