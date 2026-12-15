@@ -58,6 +58,7 @@ func _ready() -> void:
 
 	# Pre-discover bundled/downloaded catalog in background while Splash shows
 	EpisodeCatalogManager.ensure_default_catalog_installed()
+	_splash.mark_startup_ready()
 
 
 func get_current_stage() -> Stage:
