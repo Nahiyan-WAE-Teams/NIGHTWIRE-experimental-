@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "fixture_signal_zero",
+  "version": "1.0.0",
+  "min_engine_version": "0.1.0",
+  "start_node": "n_intro_dm",
+  "characters": {
+    "maya": {
+      "id": "maya",
+      "display_name": "+1 555 0142",
+      "hidden_name": "Maya Lin",
+      "reveal_condition": "flag(\"knows_maya_name\")",
+      "avatar_media_id": "av_maya",
+      "banner_media_id": "banner_maya",
+      "status_quote": "Night shift dispatch",
+      "details": [
+        {"label": "Role", "value": "Station Operator", "condition": ""},
+        {"label": "Clearance", "value": "Sector 4", "condition": "trust(\"maya\") >= 1"}
+      ],
+      "gallery": [
+        {"id": "gal_locker", "media_id": "img_locker", "is_public": true, "unlock_condition": ""}
+      ],
+      "initial_trust": 0,
+      "chat_ids": ["dm_maya", "grp_shift"]
+    },
+    "devon": {
+      "id": "devon",
+      "display_name": "Devon K.",
+      "hidden_name": "Devon K.",
+      "reveal_condition": "",
+      "avatar_media_id": "av_devon",
+      "banner_media_id": "",
+      "status_quote": "Offline",
+      "details": [],
+      "gallery": [],
+      "initial_trust": 0,
+      "chat_ids": ["grp_shift"]
+    }
+  },
+  "chats": {
+    "dm_maya": {
+      "id": "dm_maya",
+      "type": "direct",
+      "title": "+1 555 0142",
+      "participant_ids": ["maya"],
+      "avatar_media_id": "av_maya",
+      "initially_unlocked": true,
+      "initial_subtitle": "New chat request",
+      "is_online": true
+    },
+    "grp_shift": {
+      "id": "grp_shift",
+      "type": "group",
+      "title": "Relay Shift B",
+      "participant_ids": ["maya", "devon"],
+      "avatar_media_id": "av_devon",
+      "initially_unlocked": false,
+      "initial_subtitle": "Group chat",
+      "is_online": false
+    }
+  },
+  "calls": {
+    "call_maya_voice": {
+      "id": "call_maya_voice",
+      "character_id": "maya",
+      "call_type": "voice",
+      "direction": "incoming",
+      "audio_media_id": "aud_call_01",
+      "video_media_id": "",
+      "subtitles": [
+        {"start_sec": 0.0, "end_sec": 3.0, "text": "Can you hear me? Check locker 47."}
+      ],
+      "redial_delay_sec": 5.0,
+      "max_redials": 1,
+      "on_accept_node": "",
+      "on_complete_node": "n_group_evidence",
+      "on_max_decline_node": "n_ending_missed"
+    },
+    "call_maya_video": {
+      "id": "call_maya_video",
+      "character_id": "maya",
+      "call_type": "video",
+      "direction": "incoming",
+      "audio_media_id": "",
+      "video_media_id": "vid_dispatch",
+      "subtitles": [],
+      "redial_delay_sec": 4.0,
+      "max_redials": 0,
+      "on_complete_node": "n_puzzle_keypad",
+      "on_decline_node": "n_puzzle_keypad"
+    }
+  },
+  "evidence": {
+    "ev_locker_tag": {
+      "id": "ev_locker_tag",
+      "title": "Locker 47 Tag",
+      "category": "physical",
+      "tags": ["station", "code"],
+      "summary": "Tag stamped 4-7-1-9 recovered from relay photo.",
+      "notes": "Matches keypad length.",
+      "media_id": "img_locker",
+      "unlock_condition": "has_evidence(\"ev_locker_tag\")"
+    }
+  },
+  "puzzles": {
+    "pz_keypad": {
+      "id": "pz_keypad",
+      "minigame_type": "code_decryptor",
+      "title": "Relay Keypad",
+      "config": {
+        "digits": 4,
+        "code": "4719"
+      },
+      "on_solve_effects": [
+        {"op": "set_flag", "flag": "locker_opened"},
+        {"op": "complete_objective", "objective_id": "obj_open_locker"},
+        {"op": "award_achievement", "achievement_id": "ach_codebreaker"}
+      ],
+      "on_solve_node": "n_branch_outcome",
+      "on_fail_node": "n_ending_missed"
+    }
+  },
+  "apps": {
+    "app_evidence": {
+      "id": "app_evidence",
+      "app_type": "evidence",
+      "title": "Case Board",
+      "icon_media_id": "ico_evidence",
+      "initially_unlocked": true,
+      "deep_link_target": "evidence_board"
+    }
+  },
+  "achievements": {
+    "ach_codebreaker": {
+      "id": "ach_codebreaker",
+      "title": "Signal Unlocked",
+      "description": "Decrypted the relay locker.",
+      "scope": "episode",
+      "reward_coins": 25,
+      "reward_gems": 5
+    }
+  },
+  "nodes": {
+    "n_intro_dm": {
+      "type": "message_sequence",
+      "events": [
+        {
+          "chat_id": "dm_maya",
+          "sender_id": "maya",
+          "message_type": "text",
+          "text": "Are you still at the relay station?",
+          "typing_sec": 1.0,
+          "delay_sec": 0.4,
+          "effects": [
+            {"op": "push_notification", "title": "+1 555 0142", "body": "New chat request", "chat_id": "dm_maya"}
+          ]
+        }
+      ],
+      "next_node": "n_choice_reply"
+    },
+    "n_choice_reply": {
+      "type": "choice_prompt",
+      "chat_id": "dm_maya",
+      "choices": [
+        {
+          "id": "ch_help",
+          "text": "Yes, send me what you found.",
+          "effects": [
+            {"op": "modify_trust", "character_id": "maya", "delta": 2},
+            {"op": "set_flag", "flag": "knows_maya_name"}
+          ],
+          "next_node": "n_call_voice"
+        },
+        {
+          "id": "ch_cautious",
+          "text": "Who gave you this number?",
+          "effects": [
+            {"op": "modify_trust", "character_id": "maya", "delta": 0}
+          ],
+          "next_node": "n_call_voice"
+        }
+      ]
+    },
+    "n_call_voice": {
+      "type": "call_event",
+      "call_id": "call_maya_voice"
+    },
+    "n_group_evidence": {
+      "type": "message_sequence",
+      "events": [
+        {
+          "chat_id": "grp_shift",
+          "sender_id": "devon",
+          "message_type": "image",
+          "text": "Found this tag near locker 47.",
+          "media_id": "img_locker",
+          "typing_sec": 0.5,
+          "effects": [
+            {"op": "unlock_chat", "chat_id": "grp_shift"},
+            {"op": "add_evidence", "evidence_id": "ev_locker_tag"}
+          ]
+        },
+        {
+          "chat_id": "grp_shift",
+          "sender_id": "maya",
+          "message_type": "audio",
+          "text": "Voice note",
+          "media_id": "aud_voicenote",
+          "typing_sec": 0.5
+        }
+      ],
+      "next_node": "n_choice_evidence_gate"
+    },
+    "n_choice_evidence_gate": {
+      "type": "choice_prompt",
+      "chat_id": "grp_shift",
+      "choices": [
+        {
+          "id": "ch_use_tag",
+          "text": "Check the locker code from the tag.",
+          "condition": "has_evidence(\"ev_locker_tag\") AND trust(\"maya\") >= 1",
+          "next_node": "n_call_video"
+        },
+        {
+          "id": "ch_skip_locker",
+          "text": "Ignore the locker for now.",
+          "next_node": "n_ending_missed"
+        }
+      ]
+    },
+    "n_call_video": {
+      "type": "call_event",
+      "call_id": "call_maya_video"
+    },
+    "n_puzzle_keypad": {
+      "type": "puzzle_gate",
+      "puzzle_id": "pz_keypad"
+    },
+    "n_branch_outcome": {
+      "type": "branch",
+      "branches": [
+        {
+          "condition": "flag(\"locker_opened\") AND objective_done(\"obj_open_locker\")",
+          "next_node": "n_ending_solved"
+        }
+      ],
+      "fallback_node": "n_ending_missed"
+    },
+    "n_ending_solved": {
+      "type": "ending",
+      "ending_id": "ending_signal_restored",
+      "title": "Signal Restored",
+      "summary": "You unlocked locker 47 and restored the dispatch log."
+    },
+    "n_ending_missed": {
+      "type": "ending",
+      "ending_id": "ending_dead_line",
+      "title": "Dead Line",
+      "summary": "The station went dark before the relay was checked."
+    }
+  }
+}

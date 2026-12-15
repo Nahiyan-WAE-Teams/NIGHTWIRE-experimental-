@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "fixture_harbor_ledger",
+  "version": "1.0.0",
+  "min_engine_version": "0.1.0",
+  "title": "Fixture: Harbor Ledger",
+  "subtitle": "Alternate Cast Verification",
+  "summary": "Independent second episode fixture proving zero hardcoded characters, chats, or puzzle layouts.",
+  "offline_policy": "on_demand",
+  "episode_file": "episode.json",
+  "media": []
+}

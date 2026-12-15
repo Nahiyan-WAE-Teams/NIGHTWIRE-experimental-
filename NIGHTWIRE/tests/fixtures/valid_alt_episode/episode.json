@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "fixture_harbor_ledger",
+  "version": "1.0.0",
+  "min_engine_version": "0.1.0",
+  "start_node": "h_start",
+  "characters": {
+    "soren": {
+      "id": "soren",
+      "display_name": "Harbor Master Soren",
+      "avatar_media_id": "",
+      "banner_media_id": "",
+      "status_quote": "Pier 9",
+      "initial_trust": 1,
+      "chat_ids": ["dm_soren"]
+    }
+  },
+  "chats": {
+    "dm_soren": {
+      "id": "dm_soren",
+      "type": "direct",
+      "title": "Harbor Master Soren",
+      "participant_ids": ["soren"],
+      "initially_unlocked": true,
+      "initial_subtitle": "Dock log",
+      "is_online": true
+    }
+  },
+  "calls": {},
+  "evidence": {},
+  "puzzles": {
+    "pz_manifest_match": {
+      "id": "pz_manifest_match",
+      "minigame_type": "clue_matching",
+      "title": "Match Crate Manifests",
+      "config": {
+        "pairs": {
+          "crate_a": "pier_2",
+          "crate_b": "pier_9"
+        }
+      },
+      "on_solve_node": "h_end_ok",
+      "on_fail_node": "h_end_fail"
+    }
+  },
+  "apps": {},
+  "achievements": {},
+  "nodes": {
+    "h_start": {
+      "type": "message_sequence",
+      "events": [
+        {
+          "chat_id": "dm_soren",
+          "sender_id": "soren",
+          "message_type": "text",
+          "text": "Match the two missing crates to their piers."
+        }
+      ],
+      "next_node": "h_puzzle"
+    },
+    "h_puzzle": {
+      "type": "puzzle_gate",
+      "puzzle_id": "pz_manifest_match"
+    },
+    "h_end_ok": {
+      "type": "ending",
+      "ending_id": "harbor_cleared",
+      "title": "Manifests Matched"
+    },
+    "h_end_fail": {
+      "type": "ending",
+      "ending_id": "harbor_locked",
+      "title": "Dock Sealed"
+    }
+  }
+}

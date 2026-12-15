@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "fixture_signal_zero",
+  "version": "1.0.0",
+  "min_engine_version": "0.1.0",
+  "title": "Fixture: Signal Zero",
+  "subtitle": "Engine Diagnostic Fixture",
+  "summary": "Small fictional test fixture exercising DM/group chats, calls, video, evidence, puzzle, conditional branches, and dual endings.",
+  "offline_policy": "required_only",
+  "episode_file": "episode.json",
+  "media": [
+    {
+      "id": "av_maya",
+      "path": "media/avatars/maya.png",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "av_devon",
+      "path": "media/avatars/devon.png",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "banner_maya",
+      "path": "media/banners/maya_bg.png",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "img_locker",
+      "path": "media/images/locker_photo.png",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "aud_voicenote",
+      "path": "media/audio/voicenote_01.ogg",
+      "type": "audio",
+      "required": false
+    },
+    {
+      "id": "aud_call_01",
+      "path": "media/audio/call_01.ogg",
+      "type": "audio",
+      "required": false
+    },
+    {
+      "id": "vid_dispatch",
+      "path": "media/video/dispatch_clip.mp4",
+      "type": "video",
+      "required": false
+    },
+    {
+      "id": "ico_evidence",
+      "path": "media/icons/evidence_app.png",
+      "type": "image",
+      "required": false
+    }
+  ]
+}
