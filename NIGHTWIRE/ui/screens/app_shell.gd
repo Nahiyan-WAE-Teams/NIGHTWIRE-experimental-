@@ -499,7 +499,7 @@ func _build_ending_modal() -> void:
 
 	var replay_btn := Button.new()
 	replay_btn.text = "Replay Episode"
-	replay_btn.custom_minimum_size = Vector2(130, 42)
+	replay_btn.custom_minimum_size = Vector2(130, 48)
 	replay_btn.pressed.connect(func() -> void:
 		_ending_modal.visible = false
 		reset_episode_requested.emit()
@@ -508,6 +508,6 @@ func _build_ending_modal() -> void:
 
 	var close_btn := Button.new()
 	close_btn.text = "Close"
-	close_btn.custom_minimum_size = Vector2(100, 42)
+	close_btn.custom_minimum_size = Vector2(100, 48)
 	close_btn.pressed.connect(func() -> void: _ending_modal.visible = false)
 	btn_row.add_child(close_btn)
