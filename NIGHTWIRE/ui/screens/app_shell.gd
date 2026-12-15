@@ -79,8 +79,8 @@ func _ready() -> void:
 	nav_style.bg_color = NightwirePalette.SURFACE_WHITE
 	nav_style.border_color = NightwirePalette.DIVIDER_LIGHT
 	nav_style.border_width_top = 1
-	nav_style.content_margin_top = 6
-	nav_style.content_margin_bottom = 6
+	nav_style.content_margin_top = 10
+	nav_style.content_margin_bottom = 10
 	_bottom_nav_panel.add_theme_stylebox_override("panel", nav_style)
 	main_col.add_child(_bottom_nav_panel)
 
@@ -90,7 +90,7 @@ func _ready() -> void:
 	_bottom_nav_panel.add_child(nav_safe)
 
 	var nav_row := HBoxContainer.new()
-	nav_row.custom_minimum_size = Vector2(0, 52)
+	nav_row.custom_minimum_size = Vector2(0, 60)
 	nav_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	nav_safe.add_child(nav_row)
 
@@ -111,7 +111,7 @@ func _ready() -> void:
 		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		v.add_theme_constant_override("separation", 3)
+		v.add_theme_constant_override("separation", 4)
 		btn.add_child(v)
 
 		var ico_wrap := CenterContainer.new()
@@ -119,7 +119,7 @@ func _ready() -> void:
 		v.add_child(ico_wrap)
 
 		var ico_holder := Control.new()
-		ico_holder.custom_minimum_size = Vector2(24, 24)
+		ico_holder.custom_minimum_size = Vector2(30, 30)
 		ico_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ico_wrap.add_child(ico_holder)
 
@@ -149,7 +149,7 @@ func _ready() -> void:
 		lbl.text = tab_title
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		lbl.add_theme_font_size_override("font_size", 11)
+		lbl.add_theme_font_size_override("font_size", 13)
 		v.add_child(lbl)
 		_tab_labels.append(lbl)
 		_tab_buttons.append(btn)
@@ -499,7 +499,7 @@ func _build_ending_modal() -> void:
 
 	var replay_btn := Button.new()
 	replay_btn.text = "Replay Episode"
-	replay_btn.custom_minimum_size = Vector2(130, 42)
+	replay_btn.custom_minimum_size = Vector2(130, 48)
 	replay_btn.pressed.connect(func() -> void:
 		_ending_modal.visible = false
 		reset_episode_requested.emit()
@@ -508,6 +508,6 @@ func _build_ending_modal() -> void:
 
 	var close_btn := Button.new()
 	close_btn.text = "Close"
-	close_btn.custom_minimum_size = Vector2(100, 42)
+	close_btn.custom_minimum_size = Vector2(100, 48)
 	close_btn.pressed.connect(func() -> void: _ending_modal.visible = false)
 	btn_row.add_child(close_btn)

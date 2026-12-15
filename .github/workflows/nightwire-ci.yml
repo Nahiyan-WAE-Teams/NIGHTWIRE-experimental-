@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - fix/chat-layout
   pull_request:
   workflow_dispatch:
 

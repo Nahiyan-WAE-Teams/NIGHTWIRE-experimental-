@@ -41,7 +41,7 @@ func _ready() -> void:
 	header_pad.add_child(header_row)
 
 	var settings_btn := Button.new()
-	settings_btn.custom_minimum_size = Vector2(44, 44)
+	settings_btn.custom_minimum_size = Vector2(48, 48)
 	settings_btn.flat = true
 	settings_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	settings_btn.pressed.connect(func() -> void: settings_requested.emit())
@@ -75,7 +75,7 @@ func _ready() -> void:
 	title_col.add_child(sub_lbl)
 
 	var spacer_r := Control.new()
-	spacer_r.custom_minimum_size = Vector2(44, 44)
+	spacer_r.custom_minimum_size = Vector2(48, 48)
 	header_row.add_child(spacer_r)
 
 	# Slanted White Sheet
@@ -249,7 +249,7 @@ func _build_evidence_modal() -> void:
 	h_pad.add_child(h_row)
 
 	var back := Button.new()
-	back.custom_minimum_size = Vector2(44, 44)
+	back.custom_minimum_size = Vector2(48, 48)
 	back.flat = true
 	back.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back.pressed.connect(func() -> void: _evidence_modal.visible = false)
@@ -271,7 +271,7 @@ func _build_evidence_modal() -> void:
 	h_row.add_child(title)
 
 	var sp := Control.new()
-	sp.custom_minimum_size = Vector2(44, 44)
+	sp.custom_minimum_size = Vector2(48, 48)
 	h_row.add_child(sp)
 
 	var scroll := ScrollContainer.new()

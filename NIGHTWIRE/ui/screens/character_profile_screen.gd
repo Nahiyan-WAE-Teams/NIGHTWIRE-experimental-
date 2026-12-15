@@ -168,7 +168,7 @@ func _ready() -> void:
 	add_child(top_safe)
 
 	var back_btn := Button.new()
-	back_btn.custom_minimum_size = Vector2(44, 44)
+	back_btn.custom_minimum_size = Vector2(48, 48)
 	back_btn.flat = true
 	back_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back_btn.pressed.connect(func() -> void: back_requested.emit())
@@ -316,12 +316,12 @@ func _build_gallery_tile(gallery_id: String, img_path: String, is_bookmarked: bo
 	inner.add_child(tap_btn)
 
 	var star_btn := Button.new()
-	star_btn.custom_minimum_size = Vector2(32, 32)
+	star_btn.custom_minimum_size = Vector2(48, 48)
 	star_btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	star_btn.offset_left = -36
+	star_btn.offset_left = -52
 	star_btn.offset_top = 4
 	star_btn.offset_right = -4
-	star_btn.offset_bottom = 36
+	star_btn.offset_bottom = 52
 	star_btn.flat = true
 	star_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	inner.add_child(star_btn)

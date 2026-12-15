@@ -51,7 +51,7 @@ func _ready() -> void:
 
 	# Outside circular close button straddling right edge (Video 3 00:04)
 	var close_btn := Button.new()
-	close_btn.custom_minimum_size = Vector2(44, 44)
+	close_btn.custom_minimum_size = Vector2(48, 48)
 	close_btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	close_btn.offset_left = 10
 	close_btn.offset_top = 42
@@ -130,7 +130,7 @@ func _ready() -> void:
 
 	var save_btn := Button.new()
 	save_btn.flat = true
-	save_btn.custom_minimum_size = Vector2(0, 40)
+	save_btn.custom_minimum_size = Vector2(0, 48)
 	save_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	save_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	save_btn.pressed.connect(_on_save_load_pressed)
@@ -199,7 +199,7 @@ func _ready() -> void:
 	]
 	for idx in kinds.size():
 		var qb := Button.new()
-		qb.custom_minimum_size = Vector2(44, 44)
+		qb.custom_minimum_size = Vector2(48, 48)
 		qb.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		var key_name: String = _quick_keys[idx]
 		qb.pressed.connect(func() -> void: _toggle_preference(key_name))
@@ -467,13 +467,13 @@ func _build_confirm_modal() -> void:
 
 	var cancel_btn := Button.new()
 	cancel_btn.text = "Close"
-	cancel_btn.custom_minimum_size = Vector2(110, 42)
+	cancel_btn.custom_minimum_size = Vector2(110, 48)
 	cancel_btn.pressed.connect(func() -> void: _confirm_overlay.visible = false)
 	btn_row.add_child(cancel_btn)
 
 	_confirm_action_btn = Button.new()
 	_confirm_action_btn.text = "Confirm"
-	_confirm_action_btn.custom_minimum_size = Vector2(110, 42)
+	_confirm_action_btn.custom_minimum_size = Vector2(110, 48)
 	_confirm_action_btn.pressed.connect(_on_confirm_accepted)
 	btn_row.add_child(_confirm_action_btn)
 

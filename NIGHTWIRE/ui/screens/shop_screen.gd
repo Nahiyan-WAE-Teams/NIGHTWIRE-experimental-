@@ -54,7 +54,7 @@ func _ready() -> void:
 	top_pad.add_child(top_row)
 
 	var back_btn := Button.new()
-	back_btn.custom_minimum_size = Vector2(44, 44)
+	back_btn.custom_minimum_size = Vector2(48, 48)
 	back_btn.flat = true
 	back_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back_btn.pressed.connect(func() -> void: back_requested.emit())
@@ -76,7 +76,7 @@ func _ready() -> void:
 	top_row.add_child(title)
 
 	var sp := Control.new()
-	sp.custom_minimum_size = Vector2(44, 44)
+	sp.custom_minimum_size = Vector2(48, 48)
 	top_row.add_child(sp)
 
 	var body_pad := MarginContainer.new()
@@ -125,7 +125,7 @@ func _build_showcase_card(title_txt: String, desc_txt: String, border_col: Color
 
 	var btn := Button.new()
 	btn.text = "Coming soon"
-	btn.custom_minimum_size = Vector2(140, 38)
+	btn.custom_minimum_size = Vector2(140, 48)
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_END
 	var bst := StyleBoxFlat.new()
 	bst.bg_color = Color("#3EC668")

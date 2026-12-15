@@ -86,7 +86,7 @@ func _ready() -> void:
 	top_pad.add_child(top_row)
 
 	var back_btn := Button.new()
-	back_btn.custom_minimum_size = Vector2(44, 44)
+	back_btn.custom_minimum_size = Vector2(48, 48)
 	back_btn.flat = true
 	back_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back_btn.pressed.connect(_close)
@@ -105,7 +105,7 @@ func _ready() -> void:
 
 	var done_btn := Button.new()
 	done_btn.text = "Done"
-	done_btn.custom_minimum_size = Vector2(82, 34)
+	done_btn.custom_minimum_size = Vector2(88, 48)
 	var dst := StyleBoxFlat.new()
 	dst.bg_color = NightwirePalette.SURFACE_WHITE
 	dst.set_corner_radius_all(17)
@@ -160,7 +160,7 @@ func _ready() -> void:
 		var tb := Button.new()
 		tb.text = TAB_NAMES[i]
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tb.custom_minimum_size = Vector2(0, 36)
+		tb.custom_minimum_size = Vector2(0, 48)
 		tb.add_theme_font_size_override("font_size", 13)
 		tb.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		var idx: int = i
@@ -437,7 +437,7 @@ func _build_edit_modal() -> void:
 	col.add_child(_edit_title)
 
 	_edit_input = LineEdit.new()
-	_edit_input.custom_minimum_size = Vector2(0, 42)
+	_edit_input.custom_minimum_size = Vector2(0, 48)
 	col.add_child(_edit_input)
 
 	var btns := HBoxContainer.new()
@@ -447,11 +447,13 @@ func _build_edit_modal() -> void:
 
 	var cancel_b := Button.new()
 	cancel_b.text = "Cancel"
+	cancel_b.custom_minimum_size = Vector2(88, 48)
 	cancel_b.pressed.connect(func() -> void: _edit_overlay.visible = false)
 	btns.add_child(cancel_b)
 
 	var save_b := Button.new()
 	save_b.text = "Save"
+	save_b.custom_minimum_size = Vector2(88, 48)
 	save_b.pressed.connect(_commit_edit_field)
 	btns.add_child(save_b)
 
