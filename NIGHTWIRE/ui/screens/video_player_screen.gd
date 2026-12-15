@@ -84,32 +84,40 @@ func _ready() -> void:
 
 	var safe := SafeAreaContainer.new()
 	safe.respect_top = false
-	safe.extra_bottom_padding = 24
+	safe.extra_bottom_padding = 28
 	safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	safe.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(safe)
+
+	var bot_align := VBoxContainer.new()
+	bot_align.alignment = BoxContainer.ALIGNMENT_END
+	bot_align.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	safe.add_child(bot_align)
 
 	var bot_row := HBoxContainer.new()
 	bot_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	safe.add_child(bot_row)
+	bot_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bot_align.add_child(bot_row)
 
 	_continue_button = Button.new()
 	_continue_button.text = "Continue"
-	_continue_button.custom_minimum_size = Vector2(160, 44)
+	_continue_button.custom_minimum_size = Vector2(180, 48)
 	_continue_button.add_theme_color_override("font_color", NightwirePalette.TEXT_WHITE)
-	_continue_button.add_theme_font_size_override("font_size", 15)
+	_continue_button.add_theme_font_size_override("font_size", 16)
 	var btn_style := StyleBoxFlat.new()
-	btn_style.bg_color = Color(0.18, 0.21, 0.29, 0.92)
-	btn_style.border_color = Color(1.0, 1.0, 1.0, 0.18)
+	btn_style.bg_color = Color(0.22, 0.25, 0.34, 0.95)
+	btn_style.border_color = Color(1.0, 1.0, 1.0, 0.24)
 	btn_style.set_border_width_all(1)
-	btn_style.set_corner_radius_all(22)
-	btn_style.content_margin_left = 22
-	btn_style.content_margin_right = 22
-	btn_style.content_margin_top = 8
-	btn_style.content_margin_bottom = 8
+	btn_style.set_corner_radius_all(24)
+	btn_style.content_margin_left = 24
+	btn_style.content_margin_right = 24
+	btn_style.content_margin_top = 10
+	btn_style.content_margin_bottom = 10
+	var btn_pressed := btn_style.duplicate()
+	btn_pressed.bg_color = Color(0.30, 0.34, 0.44, 0.98)
 	_continue_button.add_theme_stylebox_override("normal", btn_style)
 	_continue_button.add_theme_stylebox_override("hover", btn_style)
-	_continue_button.add_theme_stylebox_override("pressed", btn_style)
+	_continue_button.add_theme_stylebox_override("pressed", btn_pressed)
 	_continue_button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	_continue_button.pressed.connect(_complete_intro)
 	bot_row.add_child(_continue_button)

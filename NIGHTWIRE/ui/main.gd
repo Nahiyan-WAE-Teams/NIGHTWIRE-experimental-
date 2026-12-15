@@ -112,6 +112,7 @@ func _on_start_story_requested(manifest: Dictionary, is_continue: bool) -> void:
 
 	if not is_continue:
 		_stage = Stage.INTRO_VIDEO
+		_splash.visible = false
 		_title.visible = false
 		_shell.visible = false
 		_video.visible = true

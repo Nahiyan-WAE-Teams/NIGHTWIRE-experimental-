@@ -194,6 +194,9 @@ func _ready() -> void:
 	footer_safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	footer_safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	footer_slant.add_child(footer_safe)
+	footer_safe.minimum_size_changed.connect(func() -> void:
+		footer_slant.custom_minimum_size.y = maxf(74.0, footer_safe.get_combined_minimum_size().y)
+	)
 
 	var f_pad := MarginContainer.new()
 	f_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
