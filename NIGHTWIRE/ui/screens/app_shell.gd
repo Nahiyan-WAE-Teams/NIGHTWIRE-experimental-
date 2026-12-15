@@ -179,10 +179,10 @@ func _ready() -> void:
 	_currency_hud_wrap.extra_top_padding = 6
 	_currency_hud_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_currency_hud_wrap.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	_currency_hud_wrap.offset_left = -190
+	_currency_hud_wrap.offset_left = -252
 	_currency_hud_wrap.offset_top = 0
-	_currency_hud_wrap.offset_right = -12
-	_currency_hud_wrap.offset_bottom = 64
+	_currency_hud_wrap.offset_right = -8
+	_currency_hud_wrap.offset_bottom = 62
 	add_child(_currency_hud_wrap)
 
 	var hud := CurrencyHud.new()
