@@ -64,7 +64,7 @@ func _ready() -> void:
 
 	# Top greeting pill container
 	var top_center := CenterContainer.new()
-	top_center.custom_minimum_size = Vector2(0, 74)
+	top_center.custom_minimum_size = Vector2(0, 92)
 	root_col.add_child(top_center)
 
 	var prof: Dictionary = SaveManager.get_player_profile()
@@ -76,19 +76,19 @@ func _ready() -> void:
 	var pill_style := StyleBoxFlat.new()
 	pill_style.bg_color = Color("#1B1D24")
 	pill_style.set_corner_radius_all(26)
-	pill_style.content_margin_left = 10
-	pill_style.content_margin_right = 20
-	pill_style.content_margin_top = 8
-	pill_style.content_margin_bottom = 8
+	pill_style.content_margin_left = 18
+	pill_style.content_margin_right = 22
+	pill_style.content_margin_top = 12
+	pill_style.content_margin_bottom = 12
 	_greeting_pill.add_theme_stylebox_override("panel", pill_style)
 	top_center.add_child(_greeting_pill)
 
 	var pill_row := HBoxContainer.new()
-	pill_row.add_theme_constant_override("separation", 12)
+	pill_row.add_theme_constant_override("separation", 14)
 	_greeting_pill.add_child(pill_row)
 
 	var avatar := AvatarView.new()
-	avatar.avatar_diameter = 36.0
+	avatar.avatar_diameter = 40.0
 	avatar.configure(display_name, "", str(prof.get("player_id", "local")))
 	pill_row.add_child(avatar)
 
@@ -100,13 +100,13 @@ func _ready() -> void:
 	var hello_lbl := Label.new()
 	hello_lbl.text = "Hey there, %s" % display_name
 	hello_lbl.add_theme_color_override("font_color", NightwirePalette.TEXT_WHITE)
-	hello_lbl.add_theme_font_size_override("font_size", 14)
+	hello_lbl.add_theme_font_size_override("font_size", 16)
 	greet_text.add_child(hello_lbl)
 
 	var lvl_lbl := Label.new()
 	lvl_lbl.text = "Level %d" % level_num
 	lvl_lbl.add_theme_color_override("font_color", NightwirePalette.TEXT_MUTED_LIGHT)
-	lvl_lbl.add_theme_font_size_override("font_size", 12)
+	lvl_lbl.add_theme_font_size_override("font_size", 14)
 	greet_text.add_child(lvl_lbl)
 
 	# Center brand mark (fallback only when banner image is unavailable)
