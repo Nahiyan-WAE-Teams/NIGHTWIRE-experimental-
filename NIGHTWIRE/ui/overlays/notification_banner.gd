@@ -15,14 +15,14 @@ var _show_seq: int = 0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
 
 	_safe = SafeAreaContainer.new()
 	_safe.respect_bottom = false
 	_safe.extra_top_padding = 8
 	_safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_safe.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_safe.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	add_child(_safe)
 
 	var margin := MarginContainer.new()

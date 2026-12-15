@@ -11,15 +11,15 @@ var _empty_label: Label
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
 	bg.color = NightwirePalette.BG_DARK_HEADER
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	var root_col := VBoxContainer.new()
-	root_col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_col.add_theme_constant_override("separation", 0)
 	add_child(root_col)
 
@@ -50,7 +50,7 @@ func _ready() -> void:
 	var sliders_icon := NightwireIcon.new()
 	sliders_icon.icon_kind = NightwireIcon.IconKind.SLIDERS
 	sliders_icon.icon_color = NightwirePalette.TEXT_WHITE
-	sliders_icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sliders_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sliders_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	settings_btn.add_child(sliders_icon)
 
@@ -84,7 +84,7 @@ func _ready() -> void:
 	var orbit_icon := NightwireIcon.new()
 	orbit_icon.icon_kind = NightwireIcon.IconKind.ORBIT
 	orbit_icon.icon_color = NightwirePalette.TEXT_WHITE
-	orbit_icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	orbit_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	orbit_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	orbit_btn.add_child(orbit_icon)
 
@@ -97,7 +97,7 @@ func _ready() -> void:
 	root_col.add_child(sheet)
 
 	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_top = 24
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sheet.add_child(scroll)
@@ -191,7 +191,7 @@ func refresh_chats() -> void:
 		_list_box.add_child(row_btn)
 
 		var row_hbox := HBoxContainer.new()
-		row_hbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+		row_hbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		row_hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row_hbox.add_theme_constant_override("separation", 14)
 		row_btn.add_child(row_hbox)

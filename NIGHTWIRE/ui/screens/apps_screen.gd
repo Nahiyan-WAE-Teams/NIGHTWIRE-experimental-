@@ -12,15 +12,15 @@ var _evidence_list: VBoxContainer
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
 	bg.color = NightwirePalette.BG_DARK_HEADER
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	var root_col := VBoxContainer.new()
-	root_col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_col.add_theme_constant_override("separation", 0)
 	add_child(root_col)
 
@@ -50,7 +50,7 @@ func _ready() -> void:
 	var sliders_ico := NightwireIcon.new()
 	sliders_ico.icon_kind = NightwireIcon.IconKind.SLIDERS
 	sliders_ico.icon_color = NightwirePalette.TEXT_WHITE
-	sliders_ico.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sliders_ico.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sliders_ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	settings_btn.add_child(sliders_ico)
 
@@ -87,7 +87,7 @@ func _ready() -> void:
 	root_col.add_child(sheet)
 
 	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_top = 28
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sheet.add_child(scroll)
@@ -181,7 +181,7 @@ func _build_app_tile(title: String, app_type: String) -> Control:
 	var ico := NightwireIcon.new()
 	ico.icon_kind = NightwireIcon.IconKind.PHONE if app_type == "phone" else NightwireIcon.IconKind.APPS_TAB
 	ico.icon_color = NightwirePalette.TEXT_WHITE
-	ico.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ico.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tile.add_child(ico)
 
@@ -226,11 +226,11 @@ func _build_evidence_modal() -> void:
 	_evidence_modal = ColorRect.new()
 	_evidence_modal.visible = false
 	_evidence_modal.color = NightwirePalette.BG_DARK_CANVAS
-	_evidence_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_evidence_modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_evidence_modal)
 
 	var root_col := VBoxContainer.new()
-	root_col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_col.add_theme_constant_override("separation", 0)
 	_evidence_modal.add_child(root_col)
 
@@ -258,7 +258,7 @@ func _build_evidence_modal() -> void:
 	var back_ico := NightwireIcon.new()
 	back_ico.icon_kind = NightwireIcon.IconKind.BACK
 	back_ico.icon_color = NightwirePalette.TEXT_WHITE
-	back_ico.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back_ico.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	back_ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	back.add_child(back_ico)
 

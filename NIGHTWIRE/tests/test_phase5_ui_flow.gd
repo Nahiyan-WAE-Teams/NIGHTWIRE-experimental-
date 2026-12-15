@@ -32,6 +32,9 @@ static func run(host_node: Node) -> Array[String]:
 	host_node.add_child(main_inst)
 	await host_node.get_tree().process_frame
 
+	var vp_size: Vector2 = main_inst.get_viewport_rect().size
+	_assert_full_size(failures, "Main", main_inst, vp_size)
+
 	var dumped_texts := _collect_all_label_texts(main_inst)
 	for txt in dumped_texts:
 		if "Awaiting Phase 5 Screen Binding" in txt or "NIGHTWIRE Runtime Foundation" in txt:
@@ -40,29 +43,43 @@ static func run(host_node: Node) -> Array[String]:
 	# 3. Verify Splash -> Title -> Start Story -> Intro Video -> Messenger & Floating Notification
 	if main_inst.get_current_stage() != main_inst.Stage.SPLASH:
 		failures.append("Phase5: expected initial stage SPLASH")
-	if not main_inst.get_splash_screen().visible:
+	var splash: SplashScreen = main_inst.get_splash_screen()
+	if not splash.visible:
 		failures.append("Phase5: SplashScreen should be visible at cold launch")
+	_assert_full_size(failures, "SplashScreen", splash, vp_size)
+	for child in splash.get_children():
+		if child is ColorRect:
+			_assert_full_size(failures, "SplashScreen.bg", child as Control, vp_size)
+			break
 
 	main_inst.skip_splash()
 	await host_node.get_tree().process_frame
 
 	if main_inst.get_current_stage() != main_inst.Stage.TITLE:
 		failures.append("Phase5: expected stage TITLE after splash")
-	if not main_inst.get_title_screen().visible:
+	var title: TitleScreen = main_inst.get_title_screen()
+	if not title.visible:
 		failures.append("Phase5: TitleScreen should be visible after splash")
-	if main_inst.get_title_screen().get_loaded_manifest().is_empty():
+	if title.get_loaded_manifest().is_empty():
 		failures.append("Phase5: TitleScreen did not bind preferred episode manifest")
+	_assert_full_size(failures, "TitleScreen", title, vp_size)
+	for child in title.get_children():
+		if child is TitleBackdrop:
+			_assert_full_size(failures, "TitleScreen.backdrop", child as Control, vp_size)
+			break
 
 	# Trigger Start Story -> Intro VideoPlayerScreen
-	main_inst.get_title_screen().trigger_start_for_test()
+	title.trigger_start_for_test()
 	await host_node.get_tree().process_frame
 	if main_inst.get_current_stage() != main_inst.Stage.INTRO_VIDEO:
 		failures.append("Phase5: expected stage INTRO_VIDEO on Start story")
-	if not main_inst.get_video_screen().visible:
+	var video: VideoPlayerScreen = main_inst.get_video_screen()
+	if not video.visible:
 		failures.append("Phase5: VideoPlayerScreen should be visible after Start story")
+	_assert_full_size(failures, "VideoPlayerScreen", video, vp_size)
 
 	# Complete intro -> AppShell + EpisodeRuntime started
-	main_inst.get_video_screen()._complete_intro()
+	video._complete_intro()
 	await host_node.get_tree().process_frame
 	await host_node.get_tree().process_frame
 
@@ -71,6 +88,7 @@ static func run(host_node: Node) -> Array[String]:
 	var shell: AppShell = main_inst.get_app_shell()
 	if not shell.visible:
 		failures.append("Phase5: AppShell should be visible in GAME stage")
+	_assert_full_size(failures, "AppShell", shell, vp_size)
 	if not EpisodeRuntime.is_episode_loaded():
 		failures.append("Phase5: EpisodeRuntime should be loaded after entering GAME stage")
 
@@ -83,6 +101,7 @@ static func run(host_node: Node) -> Array[String]:
 		await host_node.get_tree().process_frame
 		if not shell.is_chat_open():
 			failures.append("Phase5: ChatScreen did not open for chat '%s'" % first_chat_id)
+		_assert_full_size(failures, "ChatScreen", shell.get_chat_screen(), vp_size)
 		shell._close_chat()
 		await host_node.get_tree().process_frame
 
@@ -118,3 +137,12 @@ static func _collect_all_label_texts(node: Node) -> Array[String]:
 	for child in node.get_children():
 		out.append_array(_collect_all_label_texts(child))
 	return out
+
+
+static func _assert_full_size(failures: Array[String], label: String, ctrl: Control, vp_size: Vector2) -> void:
+	if vp_size.x <= 0.0 or vp_size.y <= 0.0:
+		failures.append("Phase5: invalid viewport size %s for %s" % [str(vp_size), label])
+		return
+	if ctrl.size.x < vp_size.x - 1.0 or ctrl.size.y < vp_size.y - 1.0:
+		failures.append("Phase5: %s did not fill viewport (size=%s, expected=%s)" % [label, str(ctrl.size), str(vp_size)])
+

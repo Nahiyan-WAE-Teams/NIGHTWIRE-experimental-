@@ -16,17 +16,17 @@ var _finished_emitted: bool = false
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
 	bg.color = NightwirePalette.BG_SPLASH_BLACK
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	var safe := SafeAreaContainer.new()
 	safe.extra_top_padding = 16
 	safe.extra_bottom_padding = 14
-	safe.set_anchors_preset(Control.PRESET_FULL_RECT)
+	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(safe)
 
 	var root_col := VBoxContainer.new()
@@ -86,12 +86,12 @@ func _ready() -> void:
 	root_col.add_child(mid_center)
 
 	_brand_box = Control.new()
-	_brand_box.custom_minimum_size = Vector2(300, 96)
+	_brand_box.custom_minimum_size = Vector2(340, 96)
 	_brand_box.modulate.a = 0.0
 	mid_center.add_child(_brand_box)
 
 	var emblem_center := CenterContainer.new()
-	emblem_center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	emblem_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_brand_box.add_child(emblem_center)
 
 	var emblem := NightwireIcon.new()
@@ -101,7 +101,7 @@ func _ready() -> void:
 
 	var brand_lbl := Label.new()
 	brand_lbl.text = "N I G H T W I R E"
-	brand_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	brand_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	brand_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	brand_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	brand_lbl.add_theme_color_override("font_color", NightwirePalette.TEXT_WHITE)

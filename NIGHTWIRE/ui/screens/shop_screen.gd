@@ -29,16 +29,16 @@ class PatternBackdrop extends Control:
 
 func _ready() -> void:
 	visible = false
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := PatternBackdrop.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	var safe := SafeAreaContainer.new()
 	safe.extra_top_padding = 12
 	safe.extra_bottom_padding = 24
-	safe.set_anchors_preset(Control.PRESET_FULL_RECT)
+	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(safe)
 
 	var root_col := VBoxContainer.new()
@@ -63,7 +63,7 @@ func _ready() -> void:
 	var back_ico := NightwireIcon.new()
 	back_ico.icon_kind = NightwireIcon.IconKind.BACK
 	back_ico.icon_color = NightwirePalette.TEXT_WHITE
-	back_ico.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back_ico.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	back_ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	back_btn.add_child(back_ico)
 

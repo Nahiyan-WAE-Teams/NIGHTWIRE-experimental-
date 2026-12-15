@@ -13,16 +13,16 @@ var _player_avatar: AvatarView
 
 func _ready() -> void:
 	visible = false
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	_backdrop = ColorRect.new()
 	_backdrop.color = Color(0.0, 0.0, 0.0, 0.42)
-	_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_backdrop.gui_input.connect(_on_backdrop_input)
 	add_child(_backdrop)
 
 	_sheet_wrap = Control.new()
-	_sheet_wrap.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_sheet_wrap.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_sheet_wrap.custom_minimum_size = Vector2(0, 240)
 	_sheet_wrap.offset_top = -280
 	_sheet_wrap.offset_bottom = 0
@@ -32,14 +32,14 @@ func _ready() -> void:
 	bg_slant.fill_color = NightwirePalette.SURFACE_WHITE
 	bg_slant.slant_height = 14.0
 	bg_slant.slant_up_right = true
-	bg_slant.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg_slant.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg_slant.offset_top = 24
 	_sheet_wrap.add_child(bg_slant)
 
 	var safe := SafeAreaContainer.new()
 	safe.respect_top = false
 	safe.extra_bottom_padding = 12
-	safe.set_anchors_preset(Control.PRESET_FULL_RECT)
+	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg_slant.add_child(safe)
 
 	var margin := MarginContainer.new()
@@ -63,7 +63,7 @@ func _ready() -> void:
 	_player_avatar.avatar_diameter = 64.0
 	_player_avatar.ring_color = NightwirePalette.SURFACE_WHITE
 	_player_avatar.ring_width = 4.0
-	_player_avatar.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_player_avatar.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_player_avatar.offset_left = -88
 	_player_avatar.offset_right = -24
 	_player_avatar.offset_top = 0

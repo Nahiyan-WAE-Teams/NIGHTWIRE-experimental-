@@ -23,15 +23,15 @@ var _lightbox_caption: Label
 
 func _ready() -> void:
 	visible = false
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
 	bg.color = NightwirePalette.SURFACE_WHITE
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	_scroll = ScrollContainer.new()
-	_scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.get_v_scroll_bar().value_changed.connect(_on_scroll_changed)
 	add_child(_scroll)
@@ -48,11 +48,11 @@ func _ready() -> void:
 
 	_banner_bg = ColorRect.new()
 	_banner_bg.color = Color("#2C354D")
-	_banner_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_banner_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hero.add_child(_banner_bg)
 
 	_banner_tex = TextureRect.new()
-	_banner_tex.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_banner_tex.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_banner_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_banner_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	hero.add_child(_banner_tex)
@@ -66,7 +66,7 @@ func _ready() -> void:
 	slant.fill_color = NightwirePalette.SURFACE_WHITE
 	slant.slant_height = 22.0
 	slant.slant_up_right = true
-	slant.set_anchors_preset(Control.PRESET_FULL_RECT)
+	slant.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	slant.offset_top = -22
 	sheet_wrap.add_child(slant)
 
@@ -148,12 +148,12 @@ func _ready() -> void:
 	_sticky_header.color = NightwirePalette.BG_DARK_HEADER
 	_sticky_header.modulate.a = 0.0
 	_sticky_header.custom_minimum_size = Vector2(0, 88)
-	_sticky_header.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_sticky_header.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_sticky_header.offset_bottom = 88
 	add_child(_sticky_header)
 
 	_sticky_title = Label.new()
-	_sticky_title.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_sticky_title.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_sticky_title.offset_top = -42
 	_sticky_title.offset_bottom = -12
 	_sticky_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -164,7 +164,7 @@ func _ready() -> void:
 	var top_safe := SafeAreaContainer.new()
 	top_safe.respect_bottom = false
 	top_safe.extra_top_padding = 12
-	top_safe.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	top_safe.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	add_child(top_safe)
 
 	var back_btn := Button.new()
@@ -177,7 +177,7 @@ func _ready() -> void:
 	var back_icon := NightwireIcon.new()
 	back_icon.icon_kind = NightwireIcon.IconKind.BACK
 	back_icon.icon_color = NightwirePalette.TEXT_WHITE
-	back_icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	back_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	back_btn.add_child(back_icon)
 
@@ -185,12 +185,12 @@ func _ready() -> void:
 	_lightbox = ColorRect.new()
 	_lightbox.visible = false
 	_lightbox.color = Color(0.0, 0.0, 0.0, 0.92)
-	_lightbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_lightbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_lightbox.gui_input.connect(_on_lightbox_input)
 	add_child(_lightbox)
 
 	var lb_col := VBoxContainer.new()
-	lb_col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	lb_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	lb_col.alignment = BoxContainer.ALIGNMENT_CENTER
 	_lightbox.add_child(lb_col)
 
@@ -290,18 +290,22 @@ func _build_gallery_tile(gallery_id: String, img_path: String, is_bookmarked: bo
 	st.set_corner_radius_all(4)
 	tile.add_theme_stylebox_override("panel", st)
 
+	var inner := Control.new()
+	inner.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	tile.add_child(inner)
+
 	var tex_rect := TextureRect.new()
-	tex_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tex_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	if not img_path.is_empty() and FileAccess.file_exists(img_path):
 		var img := Image.load_from_file(img_path)
 		if img != null and not img.is_empty():
 			tex_rect.texture = ImageTexture.create_from_image(img)
-	tile.add_child(tex_rect)
+	inner.add_child(tex_rect)
 
 	var tap_btn := Button.new()
-	tap_btn.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tap_btn.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	tap_btn.flat = true
 	tap_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	tap_btn.pressed.connect(func() -> void:
@@ -309,23 +313,23 @@ func _build_gallery_tile(gallery_id: String, img_path: String, is_bookmarked: bo
 		_lightbox_caption.text = gallery_id if tex_rect.texture == null else ""
 		_lightbox.visible = true
 	)
-	tile.add_child(tap_btn)
+	inner.add_child(tap_btn)
 
 	var star_btn := Button.new()
 	star_btn.custom_minimum_size = Vector2(32, 32)
-	star_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	star_btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	star_btn.offset_left = -36
 	star_btn.offset_top = 4
 	star_btn.offset_right = -4
 	star_btn.offset_bottom = 36
 	star_btn.flat = true
 	star_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	tile.add_child(star_btn)
+	inner.add_child(star_btn)
 
 	var star_icon := NightwireIcon.new()
 	star_icon.icon_kind = NightwireIcon.IconKind.STAR_FILLED if is_bookmarked else NightwireIcon.IconKind.STAR
 	star_icon.icon_color = NightwirePalette.ACCENT_GOLD if is_bookmarked else Color(1.0, 1.0, 1.0, 0.72)
-	star_icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	star_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	star_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	star_btn.add_child(star_icon)
 

@@ -22,7 +22,12 @@ var _pending_manifest: Dictionary = {}
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var base_bg := ColorRect.new()
+	base_bg.color = NightwirePalette.BG_SPLASH_BLACK
+	base_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(base_bg)
 
 	_splash = SplashScreen.new()
 	_splash.auto_advance = auto_advance_splash

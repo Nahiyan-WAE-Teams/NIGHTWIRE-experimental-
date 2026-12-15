@@ -43,10 +43,10 @@ const TAB_SPECS: Array[Array] = [
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var main_col := VBoxContainer.new()
-	main_col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	main_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	main_col.add_theme_constant_override("separation", 0)
 	add_child(main_col)
 
@@ -108,7 +108,7 @@ func _ready() -> void:
 		nav_row.add_child(btn)
 
 		var v := VBoxContainer.new()
-		v.set_anchors_preset(Control.PRESET_FULL_RECT)
+		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_theme_constant_override("separation", 3)
@@ -125,7 +125,7 @@ func _ready() -> void:
 
 		var ico := NightwireIcon.new()
 		ico.icon_kind = kind
-		ico.set_anchors_preset(Control.PRESET_FULL_RECT)
+		ico.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ico_holder.add_child(ico)
 		_tab_icons.append(ico)
@@ -134,7 +134,7 @@ func _ready() -> void:
 			_chat_unread_dot = Panel.new()
 			_chat_unread_dot.visible = false
 			_chat_unread_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_chat_unread_dot.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+			_chat_unread_dot.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 			_chat_unread_dot.offset_left = -6
 			_chat_unread_dot.offset_top = -1
 			_chat_unread_dot.offset_right = 2
@@ -178,8 +178,9 @@ func _ready() -> void:
 	_currency_hud_wrap.respect_bottom = false
 	_currency_hud_wrap.extra_top_padding = 6
 	_currency_hud_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_currency_hud_wrap.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_currency_hud_wrap.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_currency_hud_wrap.offset_left = -190
+	_currency_hud_wrap.offset_top = 0
 	_currency_hud_wrap.offset_right = -12
 	_currency_hud_wrap.offset_bottom = 64
 	add_child(_currency_hud_wrap)
@@ -446,11 +447,11 @@ func _build_ending_modal() -> void:
 	_ending_modal = ColorRect.new()
 	_ending_modal.visible = false
 	_ending_modal.color = Color(0.0, 0.0, 0.0, 0.76)
-	_ending_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_ending_modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_ending_modal)
 
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_ending_modal.add_child(center)
 
 	var card := PanelContainer.new()

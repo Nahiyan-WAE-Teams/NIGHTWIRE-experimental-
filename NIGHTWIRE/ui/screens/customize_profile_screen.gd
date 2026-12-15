@@ -53,15 +53,15 @@ const BG_PRESETS: Array[Array] = [
 
 func _ready() -> void:
 	visible = false
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
 	bg.color = NightwirePalette.SURFACE_WHITE
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	var root_col := VBoxContainer.new()
-	root_col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_col.add_theme_constant_override("separation", 0)
 	add_child(root_col)
 
@@ -74,7 +74,7 @@ func _ready() -> void:
 	var safe := SafeAreaContainer.new()
 	safe.respect_bottom = false
 	safe.extra_top_padding = 12
-	safe.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	safe.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_banner.add_child(safe)
 
 	var top_pad := MarginContainer.new()
@@ -95,7 +95,7 @@ func _ready() -> void:
 	var back_ico := NightwireIcon.new()
 	back_ico.icon_kind = NightwireIcon.IconKind.BACK
 	back_ico.icon_color = NightwirePalette.TEXT_WHITE
-	back_ico.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back_ico.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	back_ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	back_btn.add_child(back_ico)
 
@@ -127,7 +127,7 @@ func _ready() -> void:
 	slant.fill_color = NightwirePalette.SURFACE_WHITE
 	slant.slant_height = 20.0
 	slant.slant_up_right = true
-	slant.set_anchors_preset(Control.PRESET_FULL_RECT)
+	slant.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	slant.offset_top = -20
 	sheet_hdr.add_child(slant)
 
@@ -254,7 +254,7 @@ func _render_tab_content() -> void:
 				_content_box.add_child(btn)
 
 				var row := HBoxContainer.new()
-				row.set_anchors_preset(Control.PRESET_FULL_RECT)
+				row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 				row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				btn.add_child(row)
 
@@ -376,11 +376,13 @@ func _make_choice_tile(selected: bool, caption: String, cb: Callable) -> PanelCo
 
 	var btn := Button.new()
 	btn.flat = true
+	btn.custom_minimum_size = Vector2(0, 96)
 	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	btn.pressed.connect(cb)
 	panel.add_child(btn)
 
 	var col := VBoxContainer.new()
+	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 8)
@@ -406,11 +408,11 @@ func _build_edit_modal() -> void:
 	_edit_overlay = ColorRect.new()
 	_edit_overlay.visible = false
 	_edit_overlay.color = Color(0.0, 0.0, 0.0, 0.65)
-	_edit_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_edit_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_edit_overlay)
 
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_edit_overlay.add_child(center)
 
 	var card := PanelContainer.new()

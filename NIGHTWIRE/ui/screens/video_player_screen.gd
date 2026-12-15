@@ -16,21 +16,22 @@ var _finished: bool = false
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
 	bg.color = NightwirePalette.BG_SPLASH_BLACK
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var center := VBoxContainer.new()
+	center.alignment = BoxContainer.ALIGNMENT_CENTER
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
 	var aspect := AspectRatioContainer.new()
 	aspect.ratio = 16.0 / 9.0
 	aspect.stretch_mode = AspectRatioContainer.STRETCH_WIDTH_CONTROLS_HEIGHT
-	aspect.custom_minimum_size = Vector2(540, 304)
+	aspect.custom_minimum_size = Vector2(0, 220)
 	aspect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.add_child(aspect)
 
@@ -85,7 +86,7 @@ func _ready() -> void:
 	safe.respect_top = false
 	safe.extra_bottom_padding = 24
 	safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	safe.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	safe.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	add_child(safe)
 
 	var bot_row := HBoxContainer.new()

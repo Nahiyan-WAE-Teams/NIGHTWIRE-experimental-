@@ -12,18 +12,21 @@ extends MarginContainer
 
 func _ready() -> void:
 	_apply_safe_area()
+	_apply_safe_area.call_deferred()
 	get_viewport().size_changed.connect(_apply_safe_area)
 
 
 func _apply_safe_area() -> void:
 	var safe_rect: Rect2i = DisplayServer.get_display_safe_area()
 	var win_size: Vector2i = DisplayServer.window_get_size()
-	if win_size.x <= 0 or win_size.y <= 0 or safe_rect.size.x <= 0 or safe_rect.size.y <= 0:
+	var viewport_size := get_viewport_rect().size
+	if win_size.x <= 0 or win_size.y <= 0 or safe_rect.size.x <= 0 or safe_rect.size.y <= 0 or viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
 		add_theme_constant_override("margin_top", extra_top_padding)
+		add_theme_constant_override("margin_left", 0)
+		add_theme_constant_override("margin_right", 0)
 		add_theme_constant_override("margin_bottom", extra_bottom_padding)
 		return
 
-	var viewport_size := get_viewport_rect().size
 	var scale_x := viewport_size.x / float(win_size.x)
 	var scale_y := viewport_size.y / float(win_size.y)
 

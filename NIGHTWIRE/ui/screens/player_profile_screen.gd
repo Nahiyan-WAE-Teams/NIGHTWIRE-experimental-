@@ -28,15 +28,15 @@ const BIO_ROWS: Array[Array] = [
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
 	bg.color = NightwirePalette.SURFACE_LIGHT_BG
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 
@@ -60,7 +60,7 @@ func _ready() -> void:
 	slant.fill_color = NightwirePalette.SURFACE_LIGHT_BG
 	slant.slant_height = 20.0
 	slant.slant_up_right = true
-	slant.set_anchors_preset(Control.PRESET_FULL_RECT)
+	slant.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	slant.offset_top = -20
 	sheet_hdr.add_child(slant)
 
@@ -96,6 +96,7 @@ func _ready() -> void:
 	info_col.add_child(cust_btn)
 
 	var cust_row := HBoxContainer.new()
+	cust_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cust_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cust_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	cust_row.add_theme_constant_override("separation", 6)
@@ -260,7 +261,7 @@ func _ready() -> void:
 
 	_ach_toggle_bg = PanelContainer.new()
 	_ach_toggle_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ach_toggle_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_ach_toggle_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	toggle_btn.add_child(_ach_toggle_bg)
 
 	_ach_toggle_knob = Control.new()
@@ -280,12 +281,14 @@ func _ready() -> void:
 	cards_col.add_child(share_card)
 	var share_btn := Button.new()
 	share_btn.flat = true
+	share_btn.custom_minimum_size = Vector2(0, 64)
 	share_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	share_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	share_btn.pressed.connect(func() -> void: coming_soon_requested.emit("Share cards coming soon"))
 	share_card.add_child(share_btn)
 
 	var sh_col := VBoxContainer.new()
+	sh_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sh_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sh_col.add_theme_constant_override("separation", 4)
 	share_btn.add_child(sh_col)
@@ -346,7 +349,7 @@ func refresh_profile() -> void:
 		_bio_box.add_child(row_btn)
 
 		var row := HBoxContainer.new()
-		row.set_anchors_preset(Control.PRESET_FULL_RECT)
+		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		row_btn.add_child(row)

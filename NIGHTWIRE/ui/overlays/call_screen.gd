@@ -16,17 +16,17 @@ var _elapsed: float = 0.0
 
 func _ready() -> void:
 	visible = false
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
 	bg.color = NightwirePalette.BG_DARK_HEADER
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	var safe := SafeAreaContainer.new()
 	safe.extra_top_padding = 48
 	safe.extra_bottom_padding = 48
-	safe.set_anchors_preset(Control.PRESET_FULL_RECT)
+	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(safe)
 
 	var col := VBoxContainer.new()
@@ -104,7 +104,7 @@ func _build_call_btn(caption: String, color: Color, kind: NightwireIcon.IconKind
 	var ico := NightwireIcon.new()
 	ico.icon_kind = kind
 	ico.icon_color = NightwirePalette.TEXT_WHITE
-	ico.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ico.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(ico)
 

@@ -30,28 +30,29 @@ var _confirm_mode: String = ""
 
 func _ready() -> void:
 	visible = false
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	_backdrop = ColorRect.new()
 	_backdrop.color = Color(0.0, 0.0, 0.0, 0.58)
-	_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_backdrop.gui_input.connect(_on_backdrop_input)
 	add_child(_backdrop)
 
 	_drawer_wrap = Control.new()
-	_drawer_wrap.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	_drawer_wrap.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
 	_drawer_wrap.anchor_right = 0.82
+	_drawer_wrap.offset_right = 0.0
 	add_child(_drawer_wrap)
 
 	var drawer_bg := ColorRect.new()
 	drawer_bg.color = NightwirePalette.BG_DRAWER_DARK
-	drawer_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	drawer_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_drawer_wrap.add_child(drawer_bg)
 
 	# Outside circular close button straddling right edge (Video 3 00:04)
 	var close_btn := Button.new()
 	close_btn.custom_minimum_size = Vector2(44, 44)
-	close_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	close_btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	close_btn.offset_left = 10
 	close_btn.offset_top = 42
 	close_btn.offset_right = 54
@@ -69,14 +70,14 @@ func _ready() -> void:
 	var close_icon := NightwireIcon.new()
 	close_icon.icon_kind = NightwireIcon.IconKind.BACK
 	close_icon.icon_color = NightwirePalette.TEXT_WHITE
-	close_icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	close_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	close_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	close_btn.add_child(close_icon)
 
 	var safe := SafeAreaContainer.new()
 	safe.extra_top_padding = 28
 	safe.extra_bottom_padding = 16
-	safe.set_anchors_preset(Control.PRESET_FULL_RECT)
+	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_drawer_wrap.add_child(safe)
 
 	var scroll := ScrollContainer.new()
@@ -129,12 +130,14 @@ func _ready() -> void:
 
 	var save_btn := Button.new()
 	save_btn.flat = true
+	save_btn.custom_minimum_size = Vector2(0, 40)
 	save_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	save_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	save_btn.pressed.connect(_on_save_load_pressed)
 	save_panel.add_child(save_btn)
 
 	var save_row := HBoxContainer.new()
+	save_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	save_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	save_row.add_theme_constant_override("separation", 8)
 	save_btn.add_child(save_row)
@@ -205,7 +208,7 @@ func _ready() -> void:
 		var q_ico := NightwireIcon.new()
 		q_ico.icon_kind = kinds[idx]
 		q_ico.icon_color = NightwirePalette.TEXT_WHITE
-		q_ico.set_anchors_preset(Control.PRESET_FULL_RECT)
+		q_ico.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		q_ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		qb.add_child(q_ico)
 		_quick_buttons.append(qb)
@@ -378,7 +381,7 @@ func _make_kv_row(k_text: String, v_text: String, show_chevron: bool, cb: Callab
 	b.pressed.connect(cb)
 
 	var pad := MarginContainer.new()
-	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pad.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pad.add_theme_constant_override("margin_left", 18)
 	pad.add_theme_constant_override("margin_right", 16)
@@ -421,11 +424,11 @@ func _build_confirm_modal() -> void:
 	_confirm_overlay = ColorRect.new()
 	_confirm_overlay.visible = false
 	_confirm_overlay.color = Color(0.0, 0.0, 0.0, 0.72)
-	_confirm_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_confirm_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_confirm_overlay)
 
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_confirm_overlay.add_child(center)
 
 	var card := PanelContainer.new()

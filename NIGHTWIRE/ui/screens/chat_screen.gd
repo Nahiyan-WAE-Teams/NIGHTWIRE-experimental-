@@ -49,28 +49,29 @@ class TypingDotsIndicator extends Control:
 
 func _ready() -> void:
 	visible = false
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var bg := ColorRect.new()
 	bg.color = NightwirePalette.BG_DARK_CANVAS
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
 	var root_col := VBoxContainer.new()
-	root_col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root_col.add_theme_constant_override("separation", 0)
 	add_child(root_col)
 
-	# Dark Header
-	var header_bg := ColorRect.new()
-	header_bg.color = NightwirePalette.BG_DARK_HEADER
-	header_bg.custom_minimum_size = Vector2(0, 108)
+	# Dark Header (PanelContainer automatically expands vertically for Android status bar inset)
+	var header_bg := PanelContainer.new()
+	var hbg_st := StyleBoxFlat.new()
+	hbg_st.bg_color = NightwirePalette.BG_DARK_HEADER
+	header_bg.add_theme_stylebox_override("panel", hbg_st)
+	header_bg.custom_minimum_size = Vector2(0, 96)
 	root_col.add_child(header_bg)
 
 	var header_safe := SafeAreaContainer.new()
 	header_safe.respect_bottom = false
 	header_safe.extra_top_padding = 28
-	header_safe.set_anchors_preset(Control.PRESET_FULL_RECT)
 	header_bg.add_child(header_safe)
 
 	var h_pad := MarginContainer.new()
@@ -93,7 +94,7 @@ func _ready() -> void:
 	var back_icon := NightwireIcon.new()
 	back_icon.icon_kind = NightwireIcon.IconKind.BACK
 	back_icon.icon_color = NightwirePalette.TEXT_WHITE
-	back_icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	back_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	back_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	back_btn.add_child(back_icon)
 
@@ -126,7 +127,7 @@ func _ready() -> void:
 	var prof_icon := NightwireIcon.new()
 	prof_icon.icon_kind = NightwireIcon.IconKind.PROFILE
 	prof_icon.icon_color = NightwirePalette.TEXT_WHITE
-	prof_icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	prof_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	prof_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prof_btn.add_child(prof_icon)
 
@@ -191,7 +192,7 @@ func _ready() -> void:
 	footer_safe.respect_top = false
 	footer_safe.extra_bottom_padding = 8
 	footer_safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	footer_safe.set_anchors_preset(Control.PRESET_FULL_RECT)
+	footer_safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	footer_slant.add_child(footer_safe)
 
 	var f_pad := MarginContainer.new()
@@ -372,7 +373,7 @@ func _build_incoming_bubble(msg: Dictionary, sender_name: String, av_path: Strin
 	if show_avatar_and_time:
 		var av := AvatarView.new()
 		av.avatar_diameter = 34.0
-		av.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+		av.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 		av.offset_top = -34
 		av.offset_right = 34
 		av.configure(sender_name, av_path, seed_id)
@@ -536,11 +537,11 @@ func _build_puzzle_modal() -> void:
 	_puzzle_overlay = ColorRect.new()
 	_puzzle_overlay.visible = false
 	_puzzle_overlay.color = Color(0.0, 0.0, 0.0, 0.72)
-	_puzzle_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_puzzle_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_puzzle_overlay)
 
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_puzzle_overlay.add_child(center)
 
 	var card := PanelContainer.new()
