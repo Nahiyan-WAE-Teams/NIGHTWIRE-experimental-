@@ -85,7 +85,7 @@ func _ready() -> void:
 	h_pad.add_child(h_row)
 
 	var back_btn := Button.new()
-	back_btn.custom_minimum_size = Vector2(44, 44)
+	back_btn.custom_minimum_size = Vector2(48, 48)
 	back_btn.flat = true
 	back_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	back_btn.pressed.connect(func() -> void: back_requested.emit())
@@ -118,7 +118,7 @@ func _ready() -> void:
 	title_col.add_child(_status_label)
 
 	var prof_btn := Button.new()
-	prof_btn.custom_minimum_size = Vector2(44, 44)
+	prof_btn.custom_minimum_size = Vector2(48, 48)
 	prof_btn.flat = true
 	prof_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	prof_btn.pressed.connect(_on_profile_pressed)
@@ -590,7 +590,7 @@ func _build_puzzle_modal() -> void:
 	for label in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "CLR", "0", "OK"]:
 		var b := Button.new()
 		b.text = label
-		b.custom_minimum_size = Vector2(78, 44)
+		b.custom_minimum_size = Vector2(78, 48)
 		b.pressed.connect(func() -> void: _on_keypad_press(label))
 		grid.add_child(b)
 
