@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "ep01_signal_zero",
+  "version": "1.0.0",
+  "min_engine_version": "0.1.0",
+  "title": "Signal Zero",
+  "subtitle": "Episode 1",
+  "summary": "An unknown dispatch number reaches you after midnight with a missing operator and an open relay locker.",
+  "offline_policy": "required_only",
+  "episode_file": "episode.json",
+  "intro_video_media_id": "vid_intro",
+  "intro_caption": "THIS IS YOUR INVESTIGATION",
+  "media": [
+    {
+      "id": "vid_intro",
+      "path": "media/video/intro_signal_zero.mp4",
+      "type": "video",
+      "required": false
+    },
+    {
+      "id": "av_maya",
+      "path": "media/avatars/maya.png",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "av_devon",
+      "path": "media/avatars/devon.png",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "banner_maya",
+      "path": "media/banners/maya_bg.png",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "img_locker",
+      "path": "media/images/locker_photo.png",
+      "type": "image",
+      "required": false
+    },
+    {
+      "id": "aud_call_01",
+      "path": "media/audio/call_01.ogg",
+      "type": "audio",
+      "required": false
+    },
+    {
+      "id": "ico_evidence",
+      "path": "media/icons/evidence_app.png",
+      "type": "image",
+      "required": false
+    }
+  ]
+}

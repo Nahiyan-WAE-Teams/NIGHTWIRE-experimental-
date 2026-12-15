@@ -49,6 +49,32 @@ func get_achievements_definitions() -> Dictionary:
 	return _episode.get("achievements", {}).duplicate(true)
 
 
+func get_manifest() -> Dictionary:
+	return _manifest.duplicate(true)
+
+
+func get_package_dir() -> String:
+	return _package_dir
+
+
+func get_calls() -> Dictionary:
+	return _episode.get("calls", {}).duplicate(true)
+
+
+func resolve_character_display_name(character_id: String) -> String:
+	var chars: Dictionary = _episode.get("characters", {})
+	if not chars.has(character_id):
+		return character_id
+	var ch: Dictionary = chars[character_id]
+	var hidden := str(ch.get("hidden_name", ""))
+	var rev_cond := str(ch.get("reveal_condition", ""))
+	if not hidden.is_empty() and not rev_cond.is_empty():
+		var eval_res := ConditionEvaluator.evaluate(rev_cond, _state)
+		if eval_res.get("ok", false) and eval_res.get("value", false):
+			return hidden
+	return str(ch.get("display_name", character_id))
+
+
 func get_visible_chats() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var chats: Dictionary = _episode.get("chats", {})
@@ -84,6 +110,17 @@ func get_available_choices() -> Array[Dictionary]:
 		if eval_res.get("ok", false) and eval_res.get("value", false):
 			out.append(ch.duplicate(true))
 	return out
+
+
+func get_current_choice_chat_id() -> String:
+	var current_id := str(_state.get("current_node", ""))
+	var nodes: Dictionary = _episode.get("nodes", {})
+	if not nodes.has(current_id):
+		return ""
+	var node: Dictionary = nodes[current_id]
+	if str(node.get("type", "")) != "choice_prompt":
+		return ""
+	return str(node.get("chat_id", ""))
 
 
 func start_episode(manifest: Dictionary, episode: Dictionary, package_dir: String = "", slot_id: String = "slot_0", saved_state: Dictionary = {}) -> Dictionary:

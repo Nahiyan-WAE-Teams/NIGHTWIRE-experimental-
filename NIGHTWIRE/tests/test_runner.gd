@@ -10,6 +10,7 @@ func _ready() -> void:
 	all_failures.append_array(TestConditionEvaluator.run())
 	all_failures.append_array(await TestEpisodeRuntime.run(EpisodeRuntime))
 	all_failures.append_array(TestSaveManager.run(SaveManager))
+	all_failures.append_array(await TestPhase5UiFlow.run(self))
 
 	if all_failures.is_empty():
 		print("[NIGHTWIRE TESTS] ALL PASSED")

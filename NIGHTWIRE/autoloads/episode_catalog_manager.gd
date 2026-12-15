@@ -105,3 +105,84 @@ func load_installed_episode(episode_id: String, slot_id: String = "slot_0") -> D
 			saved_state = load_res["state"]
 
 	return await EpisodeRuntime.start_episode(manifest, e_res["data"], vdir, slot_id, saved_state)
+
+
+func discover_installed_episodes() -> Array[Dictionary]:
+	var found: Array[Dictionary] = []
+	var abs_root := ProjectSettings.globalize_path(MediaCacheManager.EPISODES_ROOT)
+	var dir := DirAccess.open(abs_root)
+	if dir == null:
+		return found
+
+	dir.list_dir_begin()
+	var ep_id := dir.get_next()
+	while not ep_id.is_empty():
+		if dir.current_is_dir() and not ep_id.begins_with(".") and EpisodeSchema.is_valid_id(ep_id):
+			var ver := get_active_version(ep_id)
+			if not ver.is_empty():
+				var vdir := MediaCacheManager.get_version_dir(ep_id, ver)
+				var m_res := EpisodeParser.parse_json_file(vdir.path_join("manifest.json"), "manifest")
+				if m_res.get("ok", false):
+					var manifest: Dictionary = m_res["data"]
+					manifest["version"] = ver
+					found.append(manifest)
+		ep_id = dir.get_next()
+	dir.list_dir_end()
+	_catalog = found.duplicate(true)
+	EventBus.catalog_updated.emit(get_cached_catalog())
+	return found
+
+
+func ensure_default_catalog_installed(catalog_path: String = "res://episodes/catalog.json") -> Array[Dictionary]:
+	var existing := discover_installed_episodes()
+	if not existing.is_empty():
+		return existing
+
+	if not FileAccess.file_exists(catalog_path):
+		return existing
+
+	var cat_res := EpisodeParser.parse_json_file(catalog_path, "catalog")
+	if not cat_res.get("ok", false):
+		AppLogger.warn("EpisodeCatalogManager", "Invalid bundled catalog at %s" % catalog_path)
+		return existing
+
+	var cat_data: Dictionary = cat_res["data"]
+	var entries: Variant = cat_data.get("episodes", [])
+	if typeof(entries) != TYPE_ARRAY:
+		return existing
+
+	for item in entries:
+		if typeof(item) != TYPE_DICTIONARY:
+			continue
+		var pkg_dir := str(item.get("package_path", ""))
+		if pkg_dir.is_empty():
+			continue
+		var m_res := EpisodeParser.parse_json_file(pkg_dir.path_join("manifest.json"), "manifest")
+		if not m_res.get("ok", false):
+			continue
+		var manifest: Dictionary = m_res["data"]
+		var ep_file := str(manifest.get("episode_file", "episode.json"))
+		var e_res := EpisodeParser.parse_json_file(pkg_dir.path_join(ep_file), "episode")
+		if not e_res.get("ok", false):
+			continue
+		var install_res := install_and_activate_local_package(manifest, e_res["data"])
+		if not install_res.get("ok", false):
+			AppLogger.warn("EpisodeCatalogManager", "Failed to stage bundled episode '%s': %s" % [str(manifest.get("episode_id", "")), str(install_res.get("error", ""))])
+
+	return discover_installed_episodes()
+
+
+func get_preferred_launch_episode() -> Dictionary:
+	var installed := ensure_default_catalog_installed()
+	if installed.is_empty():
+		return {}
+
+	var prof := SaveManager.get_player_profile()
+	var preferred_id := str(prof.get("active_episode_id", ""))
+	if not preferred_id.is_empty():
+		for item in installed:
+			if str(item.get("episode_id", "")) == preferred_id:
+				return item.duplicate(true)
+
+	return installed[0].duplicate(true)
+

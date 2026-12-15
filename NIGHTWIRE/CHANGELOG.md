@@ -8,3 +8,4 @@
 - Phase 3 reusable `StoryGraph`, safe `ConditionEvaluator`, `EffectExecutor`, data-driven `MinigameRegistry`, and `EpisodeRuntime`.
 - Phase 4 atomic & backup-protected `SaveManager` + `MediaCacheManager`, `EpisodeCatalogManager`, `MediaPlaybackService`, and backend repository interfaces.
 - Isolated test fixtures (two distinct casts/stories) and GDScript unit test suite (`tests/test_runner.tscn`).
+- Phase 5 screen binding replacing the runtime placeholder with full reference-faithful presentation (`SplashScreen`, `TitleScreen`, `VideoPlayerScreen`, `AppShell`, `MessengerScreen`, `ChatScreen`, `ChoiceDrawer`, `CharacterProfileScreen`, `PlayerProfileScreen`, `CustomizeProfileScreen`, `AppsScreen`, `ShopScreen`, `SettingsDrawer`, `CallScreen`, `NotificationBanner`), data-driven bundled starter catalog (`episodes/ep01_signal_zero`), and `TestPhase5UiFlow`.

@@ -1,0 +1,8 @@
+{
+  "episodes": [
+    {
+      "episode_id": "ep01_signal_zero",
+      "package_path": "res://episodes/ep01_signal_zero"
+    }
+  ]
+}
